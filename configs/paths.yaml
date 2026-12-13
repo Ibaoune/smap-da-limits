@@ -68,9 +68,9 @@ inputs:
   lisf_corr_src_root: "src/lisf_corr"
   lisf_nowilt_src_root: "src/lisf_nowilt"
 
-  # Reference archive inside NoahMP_Morocco used strictly by 99_reproducibility_check.py
-  reference_tables_dir: "paper1/tables"
-  reference_figures_dir: "paper1/figures"
+  # Reference archive copied into P1 local data/ (git-ignored) for 99_reproducibility_check.py
+  reference_tables_dir: "../studies/smap-da-limits/data/reference/tables"
+  reference_figures_dir: "../studies/smap-da-limits/data/reference/figures"
 
 outputs:
   caches: "caches"
