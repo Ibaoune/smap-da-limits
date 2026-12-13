@@ -1,0 +1,129 @@
+# ==============================================================================
+# .gitignore — smap-da-limits
+# Strict ABH hydrometric and rainfall privacy policy
+# (see docs/data_privacy_abh_policy.md)
+# ==============================================================================
+
+# --- Generated directories and local data ---
+/results/
+/logs/
+/data/
+/cache/
+/tmp/
+/packages/
+/work/
+**/cache/
+
+# --- Local path overrides ---
+configs/paths.local.yaml
+.env
+.env.*
+
+# --- Scientific binaries, heavy datasets, archives ---
+*.nc
+*.nc4
+*.cdf
+*.[h]5
+*.hdf
+*.hdf5
+*.he5
+*.tif
+*.tiff
+*.geotiff
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.parquet
+*.feather
+*.arrow
+*.grib
+*.grb
+*.grb2
+*.rst
+*.bin
+*.dat
+*.d01
+*.1gs4r
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+*.xlsx
+*.xls
+*.ods
+*.db
+*.sqlite
+*.sqlite3
+*.shp
+*.dbf
+*.shx
+*.prj
+*.gpkg
+*.geojson
+
+# --- Generated tables and figures (kept strictly inside results/, never tracked) ---
+*.csv
+*.tsv
+*.png
+*.pdf
+*.svg
+*.jpg
+*.jpeg
+*.eps
+*.ps
+
+# --- ABH privacy guard patterns (belt and suspenders) ---
+*Qobs*
+*qobs*
+*Q_obs*
+*q_obs*
+*Vobs*
+*vobs*
+*V_obs*
+*v_obs*
+*tau_obs*
+*obs_days_zero*
+*ABH*
+*abh*
+*hydrograph*
+*hydrometry*daily*
+*station*obs*
+*discharge_obs*
+*debits_obs*
+*pluvio*obs*
+!docs/data_privacy_abh_policy.md
+
+# --- Python / environments / logs ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.out
+*.err
+*.log
+slurm-*.out
+slurm-*.err
+
+# --- OS and editors ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

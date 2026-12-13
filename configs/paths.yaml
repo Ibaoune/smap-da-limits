@@ -1,0 +1,85 @@
+# ==============================================================================
+# Centralized path configuration — smap-da-limits
+# All paths are relative to NOAHMP_ROOT, P1_DATA, or OUTPUT_ROOT
+# (zero absolute paths).
+# Environment overrides: NOAHMP_ROOT, P1_DATA, OBS_ROOT, OUTPUT_ROOT,
+#                        WORKFLOW_LOGS_ROOT
+# Optional local override file (git-ignored): configs/paths.local.yaml
+#
+# Note: Read-only paths below intentionally reference the original directory
+# names inside NoahMP_Morocco, which remain unchanged in the simulation
+# repository. See docs/NAMING_MAP.md.
+# ==============================================================================
+
+roots:
+  noahmp_root: "../../NoahMP_Morocco"
+  p1_data: "data"
+  obs_root: null
+  output_root: "results"
+  logs_root: "logs"
+
+inputs:
+  northmor_rel: "experiments/NorthMor"
+  data_rel: "data"
+  obs_rel: "data/streamflow_clean"
+
+  # Static land-surface, soil, routing, and irrigation parameters
+  lis_input: "data/lis_input/lis_input_NorthMor_5km.nc"
+  ldt_hymap: "experiments/NorthMor/routing/ldt_hymap/lis_input_corrigee.d01.nc"
+  soilparm_tbl: "data/land_params/noahmp401_parms/SOILPARM.TBL"
+  gmia_asc: "data/land_params/GMIA/gmia_v5_aei_pct.asc"
+
+  # Observations and validation products (read-only inside NoahMP_Morocco)
+  obs_daily_csv: "data/streamflow_clean/obs_daily.csv"
+  obs_monthly_csv: "data/streamflow_clean/obs_monthly.csv"
+  precip_stations_csv: "data/validation/precipitation/stations/ABH_stations_plusziz_and_abhbc.csv"
+  imerg_raw_dir: "data/forcing/IMERG/raw"
+  merra2_flx_dir: "data/forcing/MERRA2/M2T1NXFLX"
+  merra2_alt_dir: "data/forcing/MERRA2/MERRA2_400"
+  gleam_dir: "data/validation/evapotranspiration/GLEAM/raw"
+  wapor_aeti_dir: "data/validation/evapotranspiration/WaPOR/WaPOR_v3_AETI"
+  wapor_e_dir: "data/validation/evapotranspiration/WaPOR/WaPOR_v3_E"
+  wapor_t_dir: "data/validation/evapotranspiration/WaPOR/WaPOR_v3_T"
+  modis_lai_dir: "data/observations_archive/MODIS_LAI/processed"
+  smap_dir: "data/observations/SMAP_SPL3SMP_E"
+
+  # Core multi-year LSM simulations (2016-2020)
+  matrix_root: "experiments/NorthMor/matrix_2016_2020"
+  opl_2016_2020: "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020"
+  da_nocdf_2016_2020: "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020"
+  da_cdf_2016_2020: "experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020"
+  spinup_opl: "experiments/NorthMor/SPINUP/SPINUP_OPL"
+  spinup_da: "experiments/NorthMor/SPINUP/SPINUP_DA"
+
+  # Mechanistic sensitivity simulations (2017 and 2018)
+  sensitivity_2017_root: "experiments/NorthMor/matrix_2016_2020/sensitivity_2017"
+  sensitivity_2018_root: "experiments/NorthMor/matrix_2016_2020/sensitivity_2018"
+  sensitivity_diag_root: "experiments/NorthMor/matrix_2016_2020/sensitivity_diag"
+
+  # HyMAP-2 routed streamflow outputs and station caches
+  routing_output: "experiments/NorthMor/routing/output"
+  runoff_remap_dir: "experiments/NorthMor/routing/runoff_remap_180x120"
+  routing_stations_pairing: "experiments/NorthMor/routing/stations/hymap_stations_pairing.csv"
+  routing_cache_2017: "experiments/NorthMor/routing/cache_streamflow_2017"
+  routing_cache_2018: "experiments/NorthMor/routing/cache_streamflow_2018"
+
+  # LISF source trees (read-only code audit in soil hydraulics / groundwater diagnostics)
+  lisf_src_root: "src/lisf"
+  lisf_corr_src_root: "src/lisf_corr"
+  lisf_nowilt_src_root: "src/lisf_nowilt"
+
+  # Reference archive inside NoahMP_Morocco used strictly by 99_reproducibility_check.py
+  reference_tables_dir: "paper1/tables"
+  reference_figures_dir: "paper1/figures"
+
+outputs:
+  caches: "caches"
+  drydown_and_qc: "drydown_and_qc"
+  water_balance: "water_balance"
+  et_and_vegetation: "et_and_vegetation"
+  streamflow_and_catchments: "streamflow_and_catchments"
+  increments_and_spread: "increments_and_spread"
+  precipitation_forcing: "precipitation_forcing"
+  interannual: "interannual"
+  main_figures: "main_figures"
+  supplementary_figures: "supplementary_figures"

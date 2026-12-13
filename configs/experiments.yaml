@@ -1,0 +1,82 @@
+# ==============================================================================
+# Experimental configuration — smap-da-limits
+# Noah-MP 4.0.1 (SIMGM, DVEG=2) + HyMAP-2 (linres=0) + SMAP SPL3SMP_E EnKF DA
+# Domain: Northern Morocco (121 x 181, 0.05 deg, 16,030 land grid cells)
+# ==============================================================================
+
+domain:
+  name: "NorthMor"
+  ny: 121
+  nx: 181
+  hymap_ny: 120
+  hymap_nx: 180
+  n_land_cells: 16030
+  resolution_deg: 0.05
+  soil_layer_thickness_mm: [100.0, 300.0, 600.0, 1000.0]
+
+periods:
+  multiyear: [2016, 2017, 2018, 2019, 2020]
+  focus_wet_year: 2018
+  focus_dry_year: 2017
+  precip_eval_period: [2001, 2014]
+
+experiments:
+  multiyear:
+    OPL:
+      label: "Open-Loop (OL)"
+      dir_key: "OPL_noirr_2016_2020"
+      routing_dir: "OPL_linres0_2016_2020"
+    DA_nocdf:
+      label: "DA-NoCDF"
+      dir_key: "DA_nocdf_noirr_2016_2020"
+      routing_dir: "DA_nocdf_linres0_2016_2020"
+    DA_cdf:
+      label: "DA-CDF"
+      dir_key: "DA_cdf_noirr_2016_2020"
+      routing_dir: "DA_cdf_linres0_2016_2020"
+
+  sensitivity_2018:
+    OL_DAIC:
+      label: "OL-DAIC (single-member control from DA IC)"
+      dir_key: "OL_DAIC_2018"
+      routing_dir: "OL_DAIC_2018_linres0"
+      lisf_variant: "lisf"
+    ENS_OPL:
+      label: "ENS-OL (20-member ensemble, production perturbations)"
+      dir_key: "ENS_OPL_2018"
+      routing_dir: "ENS_OPL_2018_linres0"
+      lisf_variant: "lisf"
+    ENS_corr:
+      label: "ENS-corr (20-member ensemble, no state perturbations, pert_bias_corr=0)"
+      dir_key: "ENS_corr_2018"
+      routing_dir: "ENS_corr_2018_linres0"
+      lisf_variant: "lisf_corr"
+    DA_nocdf_nowilt:
+      label: "DA-NoCDF-noWQC (wilting-point QC disabled)"
+      dir_key: "DA_nocdf_nowilt_2018"
+      routing_dir: "DA_nocdf_nowilt_2018_linres0"
+      lisf_variant: "lisf_nowilt"
+    DA_corr:
+      label: "DA-corr (wilting-point QC disabled, no state perturbations, pert_bias_corr=0)"
+      dir_key: "DA_corr_2018"
+      routing_dir: "DA_corr_2018_linres0"
+      lisf_variant: "lisf_corr"
+
+stations:
+  lalla_chafia:
+    station_id: "b_l_chafia"
+    basin: "Bouregreg"
+    hymap_row: 75
+    hymap_col: 71
+  sidi_jabeur:
+    station_id: "b_s_jabeur"
+    basin: "Bouregreg"
+    hymap_row: 71
+    hymap_col: 71
+
+thresholds:
+  wilting_qc_margin_m3m3: 0.02
+  smap_obs_error_std_m3m3: 0.04
+  drydown_min_obs: 3
+  drydown_sensitivity_min_obs: 4
+  repro_rel_tol: 1.0e-6
