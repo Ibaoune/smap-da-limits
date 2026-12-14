@@ -56,7 +56,7 @@ import matplotlib.pyplot as plt
 BASE_DIR = str(PATHS.noahmp_root)
 TABLES_DIR = OUT_TABLES_DIR
 FIGURES_DIR = OUT_FIGURES_DIR
-SCRIPTS_DIR = os.path.join(BASE_DIR, "scripts/smap_da_limits")
+SCRIPTS_DIR = str(PATHS.out("scripts_internal", mkdir=True))
 SRC_SCRIPTS_DIR = str(PATHS.repo_root / "scripts")
 ROOT_SCRIPTS_DIR = os.path.join(BASE_DIR, "scripts")
 REPORT_FILE_1 = os.path.join(OUT_REPORTS_DIR, "REPORT_A4b.md")
