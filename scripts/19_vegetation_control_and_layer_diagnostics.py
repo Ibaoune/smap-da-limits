@@ -205,12 +205,12 @@ print(f"  MODIS LAI 2018 annuel moyen (terre) : {np.nanmean(modis_lai_annual_201
 # 3. Simulations Noah-MP 2018 (avec SoilMoist 4 couches)
 print("\n>>> [3/6] Chargement des simulations Noah-MP 2018 avec SoilMoist 4 couches...")
 RUNS_2018 = OrderedDict([
-    ("OL_DAIC", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": False, "substitut": "ENS_corr"}),
-    ("ENS_OPL", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
-    ("ENS_corr", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
-    ("DA_nocdf", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-*/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
-    ("DA_nocdf_nowilt", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
-    ("DA_corr", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
+    ("OL_DAIC", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": False, "substitut": "ENS_corr"}),
+    ("ENS_OPL", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
+    ("ENS_corr", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
+    ("DA_nocdf", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-*/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
+    ("DA_nocdf_nowilt", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
+    ("DA_corr", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_lai": True, "substitut": "aucun"}),
 ])
 
 def load_exp_2018_full(exp_name, pattern, read_lai=True):

@@ -36,7 +36,7 @@ smap-da-limits/
 ├── manuscript/               # Reserved for final validated manuscript figures
 ├── results/                  # Git-ignored: regenerated caches, tables, figures
 ├── logs/                     # Git-ignored: SLURM logs
-└── data/                     # Git-ignored: optional local data (unused when regenerated)
+└── data/                     # Git-ignored: local reference tables, figures, and routing streamflow caches
 ```
 
 ## 4. Reproduction Steps
@@ -52,7 +52,7 @@ smap-da-limits/
    ```bash
    python scripts/99_reproducibility_check.py
    ```
-   Compares regenerated CSV tables (`rel_tol <= 1e-6`) and PNG figures against the reference archive in `NoahMP_Morocco` (see `VALIDATION.md`).
+   Compares regenerated CSV tables (`rel_tol <= 1e-6`) and PNG figures against the local reference archive in `data/reference/` (copied from `NoahMP_Morocco` tag `smap-da-sims-v1`; see `VALIDATION.md`).
 
 ## 5. Execution Order and Script Inventory
 

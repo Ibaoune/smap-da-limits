@@ -66,9 +66,9 @@ YEARS = [2016, 2017, 2018, 2019, 2020]
 RUN_NAMES = ["OPL", "DA_nocdf", "DA_cdf"]
 
 RUN_DIRS = {
-    "OPL": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020"),
-    "DA_nocdf": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020"),
-    "DA_cdf": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020"),
+    "OPL": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020"),
+    "DA_nocdf": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020"),
+    "DA_cdf": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020"),
 }
 
 ROUTING_DIRS = {
@@ -96,7 +96,7 @@ with nc.Dataset(lis_input_path) as ds_in:
     lon_181 = ds_in.variables["lon"][0, :]
 
 # Mapping tuiles LIS vers 121x181
-f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/SPINUP/SPINUP_OPL/restarts/LIS_RST_NOAHMP401_201601010000.d01.nc")
+f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/spinup_reference_2005_2015/SPINUP_OPL/restarts/LIS_RST_NOAHMP401_201601010000.d01.nc")
 with nc.Dataset(f_sample) as ds:
     lat_tile = ds["lat"][:]
     lon_tile = ds["lon"][:]
@@ -331,9 +331,9 @@ def get_restart_path(run_id, dt_str):
     r_dir = RUN_DIRS[run_id]
     if dt_str == "201601010000":
         if run_id == "OPL":
-            return os.path.join(BASE_DIR, "experiments/NorthMor/SPINUP/SPINUP_OPL/restarts/LIS_RST_NOAHMP401_201601010000.d01.nc")
+            return os.path.join(BASE_DIR, "experiments/NorthMor/spinup_reference_2005_2015/SPINUP_OPL/restarts/LIS_RST_NOAHMP401_201601010000.d01.nc")
         else:
-            return os.path.join(BASE_DIR, "experiments/NorthMor/SPINUP/SPINUP_DA/restarts/surf/LIS_RST_NOAHMP401_201601010000.d01.nc")
+            return os.path.join(BASE_DIR, "experiments/NorthMor/spinup_reference_2005_2015/SPINUP_DA/restarts/surf/LIS_RST_NOAHMP401_201601010000.d01.nc")
     else:
         prev_yr = yr - 1
         p = os.path.join(r_dir, f"output/{prev_yr}-12/SURFACEMODEL/{yr}01/LIS_RST_NOAHMP401_{dt_str}.d01.nc")

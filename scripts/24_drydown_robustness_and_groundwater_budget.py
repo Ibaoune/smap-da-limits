@@ -73,12 +73,12 @@ SOILPARM_PATH = os.path.join(BASE_DIR, "data/land_params/noahmp401_parms/SOILPAR
 LDT_FILE = os.path.join(BASE_DIR, "experiments/NorthMor/routing/ldt_hymap/lis_input_corrigee.d01.nc")
 SMAP_DIR = os.path.join(BASE_DIR, "data/observations/SMAP_SPL3SMP_E")
 
-EXP_ENS_CORR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL")
-EXP_OL_DAIC = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL")
-EXP_DA_CORR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL")
-EXP_DA_ENKF = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/EnKF")
-OPL_BASE = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020/output")
-RST_INITIAL_2018 = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
+EXP_ENS_CORR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL")
+EXP_OL_DAIC = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL")
+EXP_DA_CORR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL")
+EXP_DA_ENKF = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/EnKF")
+OPL_BASE = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020/output")
+RST_INITIAL_2018 = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
 
 N_WORKERS = min(16, os.cpu_count() or 1)
 
@@ -457,9 +457,9 @@ def main():
     md5_soilparm = hasher.hexdigest()
 
     runs_info = [
-        ("DA_corr_2018", "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/config/lis_DA_corr_2018.config", 108, 151, 148),
-        ("ENS_corr_2018", "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/config/lis_ENS_corr_2018.config", 108, 151, 148),
-        ("OL_DAIC_2018", "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/config/lis_OL_DAIC_2018.config", 96, 139, 136)
+        ("DA_corr_2018", "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/config/lis_DA_corr_2018.config", 108, 151, 148),
+        ("ENS_corr_2018", "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/config/lis_ENS_corr_2018.config", 108, 151, 148),
+        ("OL_DAIC_2018", "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/config/lis_OL_DAIC_2018.config", 96, 139, 136)
     ]
 
     soil_prov_rows = []
@@ -646,7 +646,7 @@ def main():
     cache_prov_rows.append({
         "variable": "ol_daily",
         "cache_source": "daily_cache_uncensored_2016_2020.npz",
-        "direct_source": "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020 (SoilMoist_tavg couche 1)",
+        "direct_source": "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020 (SoilMoist_tavg couche 1)",
         "corresponding_run": "OPL_noirr_2016_2020",
         "n_pixel_days_common": int(np.sum(com_ol)),
         "n_pixel_days_direct_only": int(np.sum(v_dir_ol & ~v_cac_ol)),
@@ -667,7 +667,7 @@ def main():
     cache_prov_rows.append({
         "variable": "precip_daily",
         "cache_source": "daily_cache_uncensored_2016_2020.npz",
-        "direct_source": "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020 (TotalPrecip_tavg * 86400)",
+        "direct_source": "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020 (TotalPrecip_tavg * 86400)",
         "corresponding_run": "OPL_noirr_2016_2020 (forçage IMERG+MERRA2)",
         "n_pixel_days_common": int(np.sum(com_p)),
         "n_pixel_days_direct_only": int(np.sum(v_dir_p & ~v_cac_p)),
@@ -1262,7 +1262,7 @@ def main():
     print("\n>>> [6/6] TÂCHE 5: Bilan mensuel de la nappe et incréments d'analyse...")
     with nc.Dataset(RST_INITIAL_2018) as ds_rst:
         wa_raw = ds_rst.variables["WA"][:]
-        f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
+        f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
         with nc.Dataset(f_sample) as ds_s:
             lat_tile = ds_s["lat"][:]
             lon_tile = ds_s["lon"][:]

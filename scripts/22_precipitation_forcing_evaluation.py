@@ -65,7 +65,7 @@ LIS_INPUT_FILE = os.path.join(BASE_DIR, "data/lis_input/lis_input_NorthMor_5km.n
 IMERG_DIR = os.path.join(BASE_DIR, "data/forcing/IMERG/raw")
 MERRA2_FLX_DIR = os.path.join(BASE_DIR, "data/forcing/MERRA2/M2T1NXFLX")
 MERRA2_ALT_DIR = os.path.join(BASE_DIR, "data/forcing/MERRA2/MERRA2_400")
-ENS_CORR_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL")
+ENS_CORR_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL")
 
 P0, P1 = pd.Timestamp("2001-01-01"), pd.Timestamp("2014-12-31")
 TOTAL_DAYS_EVAL = (P1 - P0).days + 1 # 5113 jours

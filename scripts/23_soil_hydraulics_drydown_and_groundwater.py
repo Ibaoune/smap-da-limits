@@ -61,9 +61,9 @@ LIS_INPUT = os.path.join(BASE_DIR, "data/lis_input/lis_input_NorthMor_5km.nc")
 SOILPARM_PATH = os.path.join(BASE_DIR, "data/land_params/noahmp401_parms/SOILPARM.TBL")
 LDT_FILE = os.path.join(BASE_DIR, "experiments/NorthMor/routing/ldt_hymap/lis_input_corrigee.d01.nc")
 
-EXP_ENS_CORR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL")
-EXP_OL_DAIC = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL")
-EXP_DA_CORR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL")
+EXP_ENS_CORR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL")
+EXP_OL_DAIC = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL")
+EXP_DA_CORR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL")
 
 USDA_TEXTURE_NAMES = {
     1: "Sand",
@@ -528,8 +528,8 @@ def main():
     gw_rows = []
     stations_gw = ["Lalla Chafia", "Sidi Jabeur"]
     runs_gw = [
-        ("ENS_corr", sm4_ens_2018, gws_ens_2018, wtd_ens_2018, qsb_ens_2018, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL"),
-        ("DA_corr", sm4_da_2018, gws_da_2018, wtd_da_2018, qsb_da_2018, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL")
+        ("ENS_corr", sm4_ens_2018, gws_ens_2018, wtd_ens_2018, qsb_ens_2018, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL"),
+        ("DA_corr", sm4_da_2018, gws_da_2018, wtd_da_2018, qsb_da_2018, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL")
     ]
 
     for st_name in stations_gw:

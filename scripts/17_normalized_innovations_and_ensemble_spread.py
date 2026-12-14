@@ -66,7 +66,7 @@ TEXTURE_NAMES = {
 # 1. Bilan Nov-Dec 2018 (DA_nocdf_diag_2018ND)
 # =========================================================================
 print(">>> 1. Analyse du bilan Nov-Dec 2018 (DA_nocdf_diag_2018ND)...")
-diag_nd_dir = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_diag/DA_nocdf_diag_2018ND/output")
+diag_nd_dir = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_diag/DA_nocdf_diag_2018ND/output")
 
 def read_storage(fp):
     if not os.path.exists(fp):
@@ -86,7 +86,7 @@ def read_storage(fp):
         tot = smc_col + wa_m + can_m + sn_m
         return float(np.mean(tot))
 
-rst_0 = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201811010000.d01.nc")
+rst_0 = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201811010000.d01.nc")
 rst_nov = os.path.join(diag_nd_dir, "SURFACEMODEL/201811/LIS_RST_NOAHMP401_201811302345.d01.nc")
 rst_dec = os.path.join(diag_nd_dir, "SURFACEMODEL/201812/LIS_RST_NOAHMP401_201812312345.d01.nc")
 if not os.path.exists(rst_dec):
@@ -246,9 +246,9 @@ print(f"  [OK] Table sauvee : {out_nowilt_csv}")
 # =========================================================================
 print("\n>>> 3. Calcul du spread et des innovations normalisées (2018)...")
 exp_configs = {
-    "DA_nocdf": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output"),
-    "DA_cdf": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/output"),
-    "DA_nocdf_nowilt": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output")
+    "DA_nocdf": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output"),
+    "DA_cdf": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/output"),
+    "DA_nocdf_nowilt": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output")
 }
 
 stats_records = []

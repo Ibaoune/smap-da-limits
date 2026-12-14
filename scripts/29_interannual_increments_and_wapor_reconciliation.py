@@ -143,7 +143,7 @@ def calc_reg_mean(arr_2d, reg_name):
 # ==============================================================================
 print("\n>>> [1/4] TÂCHE 1a: Contrôle obligatoire sur DA_corr_2018...")
 
-exp_da_corr_dir = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018")
+exp_da_corr_dir = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018")
 grid_pos_ctrl = np.zeros((4, 121, 181), dtype=np.float64)
 grid_neg_ctrl = np.zeros((4, 121, 181), dtype=np.float64)
 
@@ -204,7 +204,7 @@ df_a6_budget = pd.read_csv(A6_BUDGET_FILE)
 
 CITATION_PERT_BIAS_MATRIX = (
     "src/lisf/lis/core/LIS_readConfig.F90:793 (LIS_rc%pert_bias_corr = 1 forcé, "
-    "ESMF_ConfigGetAttribute commenté) ; option experiments/NorthMor/matrix_2016_2020/"
+    "ESMF_ConfigGetAttribute commenté) ; option experiments/NorthMor/smap_assimilation_2016_2020/"
     "DA_nocdf_noirr_2016_2020/generated/configs/lis_DA_SMAP_nocdf_noirr_2018-01.config:96 "
     "(Apply perturbation bias correction: 0) ignorée ; appelé via noahmp401_setsoilm.F90:361,869"
 )
@@ -215,7 +215,7 @@ CITATION_WILT_MATRIX = (
 
 CITATION_PERT_BIAS_CORR = (
     "src/lisf_corr/lis/core/LIS_readConfig.F90:794 (LIS_rc%pert_bias_corr lu de config) ; "
-    "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/config/lis_DA_corr_2018.config:96 ; "
+    "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/config/lis_DA_corr_2018.config:96 ; "
     "logs/lislog_DA_corr_2018.0000:4"
 )
 CITATION_WILT_CORR = (
@@ -228,7 +228,7 @@ incr_records_all = []
 # Traitement de DA_nocdf et DA_cdf 2016–2020
 for r_name in ["DA_nocdf", "DA_cdf"]:
     dir_run = f"{r_name}_noirr_2016_2020"
-    base_run = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020", dir_run, "output")
+    base_run = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020", dir_run, "output")
     
     for yr in YEARS:
         t0 = time.time()
@@ -423,7 +423,7 @@ def load_annual_fluxes_a1b(files, yr):
 
     return np.sum(monthly_esoil, axis=0), np.sum(monthly_tveg, axis=0)
 
-pattern_da_nocdf_2018 = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-*/**/LIS_HIST_*.d01.nc")
+pattern_da_nocdf_2018 = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-*/**/LIS_HIST_*.d01.nc")
 files_da_nocdf_2018 = sorted(glob.glob(pattern_da_nocdf_2018, recursive=True))
 files_da_nocdf_2018 = [f for f in files_da_nocdf_2018 if "LIS_HIST_" in f and not f.endswith(".tmp")]
 
@@ -501,7 +501,7 @@ for yr in [2018, 2019, 2020]:
         runs_to_eval.append(("OL_DAIC", "sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"))
         
     for r_label, r_rel_pattern in runs_to_eval:
-        full_pattern = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020", r_rel_pattern)
+        full_pattern = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020", r_rel_pattern)
         r_files = sorted(glob.glob(full_pattern, recursive=True))
         r_files = [f for f in r_files if "LIS_HIST_" in f and not f.endswith(".tmp")]
         

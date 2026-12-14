@@ -50,7 +50,7 @@ LDT_FILE = os.path.join(BASE_DIR, "experiments/NorthMor/routing/ldt_hymap/lis_in
 LIS_INPUT_181 = os.path.join(BASE_DIR, "data/lis_input/lis_input_NorthMor_5km.nc")
 TABLES_DIR = OUT_TABLES_DIR
 FIGURES_DIR = OUT_FIGURES_DIR
-CACHE_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/routing/cache_streamflow_2018")
+CACHE_DIR = str(PATHS.input_key("routing_cache_2018"))
 
 os.makedirs(TABLES_DIR, exist_ok=True)
 os.makedirs(FIGURES_DIR, exist_ok=True)
@@ -213,12 +213,12 @@ dz = np.array([0.1, 0.3, 0.6, 1.0])
 
 # Repertoires des simulations
 RUN_DIRS = {
-    "OPL": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020"),
-    "OL_DAIC": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018"),
-    "ENS_OPL": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018"),
-    "DA_nocdf": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020"),
-    "DA_cdf": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020"),
-    "DA_nocdf_nowilt": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018"),
+    "OPL": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020"),
+    "OL_DAIC": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018"),
+    "ENS_OPL": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018"),
+    "DA_nocdf": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020"),
+    "DA_cdf": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020"),
+    "DA_nocdf_nowilt": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018"),
 }
 
 # Fonction extraction flux sur mailles amont (remapped 180x120)

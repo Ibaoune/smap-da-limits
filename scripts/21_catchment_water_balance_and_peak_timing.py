@@ -126,7 +126,7 @@ for cname, ccells in catchments.items():
     weights_181[cname] = w181 / np.sum(w181)
 
 # Mapping tuiles LIS vers (121, 181)
-f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
+f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
 with nc.Dataset(f_sample) as ds:
     lat_tile = ds["lat"][:]
     lon_tile = ds["lon"][:]
@@ -145,12 +145,12 @@ df_defs = pd.read_csv(DEFS_FILE)
 EXP_RUNS = ["OL_DAIC", "ENS_OPL", "ENS_corr", "DA_nocdf", "DA_nocdf_nowilt", "DA_corr"]
 
 END_RESTARTS = {
-    "OL_DAIC": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
-    "ENS_OPL": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
-    "ENS_corr": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
-    "DA_nocdf": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-12/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
-    "DA_nocdf_nowilt": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
-    "DA_corr": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
+    "OL_DAIC": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
+    "ENS_OPL": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
+    "ENS_corr": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
+    "DA_nocdf": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-12/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
+    "DA_nocdf_nowilt": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
+    "DA_corr": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL/201901/LIS_RST_NOAHMP401_201901010000.d01.nc"),
 }
 
 def read_restart_fields(fp):
@@ -265,39 +265,39 @@ print("\n>>> [3/6] Chargement des flux journaliers et calcul des bilans...")
 
 RUN_CONFIGS = OrderedDict([
     ("OL_DAIC", {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018"),
         "remap_dir": os.path.join(BASE_DIR, "experiments/NorthMor/routing/runoff_remap_180x120/OL_DAIC_2018/SURFACEMODEL"),
         "has_p": False, "has_gws": False
     }),
     ("ENS_OPL", {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018"),
         "remap_dir": os.path.join(BASE_DIR, "experiments/NorthMor/routing/runoff_remap_180x120/ENS_OPL_2018/SURFACEMODEL"),
         "has_p": True, "has_gws": True
     }),
     ("ENS_corr", {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018"),
         "remap_dir": os.path.join(BASE_DIR, "experiments/NorthMor/routing/runoff_remap_180x120/ENS_corr_2018/SURFACEMODEL"),
         "has_p": True, "has_gws": True
     }),
     ("DA_nocdf", {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020"),
         "remap_dir": os.path.join(BASE_DIR, "experiments/NorthMor/routing/runoff_remap_180x120/DA_nocdf_noirr_2016_2020/SURFACEMODEL"),
         "has_p": True, "has_gws": True
     }),
     ("DA_nocdf_nowilt", {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018"),
         "remap_dir": os.path.join(BASE_DIR, "experiments/NorthMor/routing/runoff_remap_180x120/DA_nocdf_nowilt_2018/SURFACEMODEL"),
         "has_p": True, "has_gws": True
     }),
     ("DA_corr", {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018"),
         "remap_dir": os.path.join(BASE_DIR, "experiments/NorthMor/routing/runoff_remap_180x120/DA_corr_2018/SURFACEMODEL"),
         "has_p": True, "has_gws": True
     }),
 ])
 
 # Forçage OPL pour P de OL_DAIC
-opl_dir = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020")
+opl_dir = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020")
 
 # Lecture des 365 fichiers journaliers pour chaque run
 def get_daily_files_365(exp_dir, is_hierarchical=False):

@@ -48,39 +48,39 @@ BASE_DIR = str(PATHS.noahmp_root)
 
 EXPERIMENTS = {
     "OL_DAIC": {
-        "job": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/jobs/run_OL_DAIC_2018.sh",
-        "config": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/config/lis_OL_DAIC_2018.config",
-        "log": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/logs/lislog_OL_DAIC_2018.0000",
+        "job": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/jobs/run_OL_DAIC_2018.sh",
+        "config": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/config/lis_OL_DAIC_2018.config",
+        "log": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/logs/lislog_OL_DAIC_2018.0000",
     },
     "ENS_OPL": {
-        "job": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/jobs/run_ENS_OPL_2018.sh",
-        "config": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/config/lis_ENS_OPL_2018.config",
-        "log": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/logs/lislog_ENS_OPL_2018.0000",
+        "job": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/jobs/run_ENS_OPL_2018.sh",
+        "config": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/config/lis_ENS_OPL_2018.config",
+        "log": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/logs/lislog_ENS_OPL_2018.0000",
     },
     "ENS_corr": {
-        "job": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/jobs/run_ENS_corr_2018.sh",
-        "config": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/config/lis_ENS_corr_2018.config",
-        "log": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/logs/lislog_ENS_corr_2018.0000",
+        "job": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/jobs/run_ENS_corr_2018.sh",
+        "config": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/config/lis_ENS_corr_2018.config",
+        "log": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/logs/lislog_ENS_corr_2018.0000",
     },
     "DA_nocdf": {
-        "job": "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/generated/jobs/job_DA_SMAP_nocdf_noirr_2018-01.sh",
-        "config": "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/generated/configs/lis_DA_SMAP_nocdf_noirr_2018-01.config",
-        "log": "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/logs/012018/lislog_2018-01.0000",
+        "job": "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/generated/jobs/job_DA_SMAP_nocdf_noirr_2018-01.sh",
+        "config": "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/generated/configs/lis_DA_SMAP_nocdf_noirr_2018-01.config",
+        "log": "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/logs/012018/lislog_2018-01.0000",
     },
     "DA_nocdf_nowilt": {
-        "job": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/jobs/run_DA_nocdf_nowilt_2018.sh",
-        "config": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/config/lis_DA_nocdf_nowilt_2018.config",
-        "log": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/logs/lislog_DA_nocdf_nowilt_2018.0000",
+        "job": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/jobs/run_DA_nocdf_nowilt_2018.sh",
+        "config": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/config/lis_DA_nocdf_nowilt_2018.config",
+        "log": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/logs/lislog_DA_nocdf_nowilt_2018.0000",
     },
     "DA_corr": {
-        "job": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/jobs/run_DA_corr_2018.sh",
-        "config": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/config/lis_DA_corr_2018.config",
-        "log": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/logs/lislog_DA_corr_2018.0000",
+        "job": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/jobs/run_DA_corr_2018.sh",
+        "config": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/config/lis_DA_corr_2018.config",
+        "log": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/logs/lislog_DA_corr_2018.0000",
     },
     "DA_cdf": {
-        "job": "experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/generated/jobs/job_DA_SMAP_cdf_noirr_2018-01.sh",
-        "config": "experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/generated/configs/lis_DA_SMAP_cdf_noirr_2018-01.config",
-        "log": "experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/logs/012018/lislog_2018-01.0000",
+        "job": "experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/generated/jobs/job_DA_SMAP_cdf_noirr_2018-01.sh",
+        "config": "experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/generated/configs/lis_DA_SMAP_cdf_noirr_2018-01.config",
+        "log": "experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/logs/012018/lislog_2018-01.0000",
     },
 }
 
@@ -568,9 +568,9 @@ def compute_assimilated_observations():
     }
 
     exps = {
-        "DA_nocdf": [os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-{m:02d}/EnKF/2018{m:02d}/*_innov.*.nc") for m in range(1, 13)],
-        "DA_nocdf_nowilt": [os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/EnKF/2018{m:02d}/*_innov.*.nc") for m in range(1, 13)],
-        "DA_corr": [os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/EnKF/2018{m:02d}/*_innov.*.nc") for m in range(1, 13)],
+        "DA_nocdf": [os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-{m:02d}/EnKF/2018{m:02d}/*_innov.*.nc") for m in range(1, 13)],
+        "DA_nocdf_nowilt": [os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/EnKF/2018{m:02d}/*_innov.*.nc") for m in range(1, 13)],
+        "DA_corr": [os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/EnKF/2018{m:02d}/*_innov.*.nc") for m in range(1, 13)],
     }
 
     results = {exp: {b: {"days": set(), "obs": 0} for b in basin_masks} for exp in exps}

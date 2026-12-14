@@ -42,7 +42,7 @@ import pandas as pd
 import netCDF4 as nc
 
 BASE_DIR = str(PATHS.noahmp_root)
-RUN_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_diag/DA_nocdf_diag_15min_2018Nov/output")
+RUN_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_diag/DA_nocdf_diag_15min_2018Nov/output")
 HIST_DIR = os.path.join(RUN_DIR, "SURFACEMODEL/201811")
 ENKF_DIR = os.path.join(RUN_DIR, "EnKF/201811")
 TABLES_DIR = OUT_TABLES_DIR

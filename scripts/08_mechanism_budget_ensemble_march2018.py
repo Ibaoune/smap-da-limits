@@ -40,8 +40,8 @@ import netCDF4 as nc
 
 BASE_DIR = str(PATHS.noahmp_root)
 TABLES_DIR = OUT_TABLES_DIR
-DIAG_BASE = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/diag_mech")
-RST_PATH = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/201802/LIS_RST_NOAHMP401_201802282345.d01.nc")
+DIAG_BASE = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/diag_mech")
+RST_PATH = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/201802/LIS_RST_NOAHMP401_201802282345.d01.nc")
 INPUT_NC = os.path.join(BASE_DIR, "data/lis_input/lis_input_NorthMor_5km.nc")
 RYU_CSV = str(PATHS.find_result("march2018_ryu_test.csv", "water_balance"))
 

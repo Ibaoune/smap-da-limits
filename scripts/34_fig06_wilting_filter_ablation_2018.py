@@ -89,8 +89,8 @@ def main():
         lon = ds.variables['lon'][:]
         landmask = ds.variables['LANDMASK'][:].squeeze()
         
-    pattern_nowilt = os.path.join(BASE_DIR, 'experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/20180[678]/LIS_HIST_*.nc')
-    pattern_nocdf = os.path.join(BASE_DIR, 'experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-0[678]/SURFACEMODEL/20180[678]/LIS_HIST_*.nc')
+    pattern_nowilt = os.path.join(BASE_DIR, 'experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/20180[678]/LIS_HIST_*.nc')
+    pattern_nocdf = os.path.join(BASE_DIR, 'experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-0[678]/SURFACEMODEL/20180[678]/LIS_HIST_*.nc')
     
     f_nw = {os.path.basename(f): f for f in glob.glob(pattern_nowilt)}
     f_nc = {os.path.basename(f): f for f in glob.glob(pattern_nocdf)}

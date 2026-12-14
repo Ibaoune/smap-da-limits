@@ -96,19 +96,19 @@ dz = np.array([0.1, 0.3, 0.6, 1.0], dtype=np.float32)
 EXPERIMENTS_DA = {
     "DA_corr": {
         "style": "flat",
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018")
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018")
     },
     "DA_nocdf": {
         "style": "hierarchical",
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020")
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020")
     },
     "DA_nocdf_nowilt": {
         "style": "flat",
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018")
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018")
     },
     "DA_cdf": {
         "style": "hierarchical",
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020")
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020")
     }
 }
 

@@ -42,7 +42,7 @@ import pandas as pd
 
 BASE_DIR  = str(PATHS.noahmp_root)
 PARAM_NC  = os.path.join(BASE_DIR, "data/lis_input/lis_input_NorthMor_5km.nc")
-SENS_DIR  = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018")
+SENS_DIR  = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018")
 AUDIT_CSV = None
 OPL_DIR   = str(PATHS.input_key("opl_2016_2020"))
 OUT_CSV   = os.path.join(OUT_TABLES_DIR, "march2018_ryu_test.csv")

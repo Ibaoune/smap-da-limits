@@ -53,35 +53,35 @@ dz = np.array([0.1, 0.3, 0.6, 1.0], dtype=np.float32)
 # Configurations des 4 expériences 2017
 EXP_CONFIGS_2017 = {
     "OL_DAIC": {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2017/OL_DAIC_2017"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2017/OL_DAIC_2017"),
         "is_ensemble": False,
         "is_da": False,
         "has_p": False,
-        "init_rst": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2017/OL_DAIC_2017/restart/LIS_RST_NOAHMP401_201701010000.d01.nc"),
+        "init_rst": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2017/OL_DAIC_2017/restart/LIS_RST_NOAHMP401_201701010000.d01.nc"),
         "style": "flat"
     },
     "ENS_OPL": {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2017/ENS_OPL_2017"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2017/ENS_OPL_2017"),
         "is_ensemble": True,
         "is_da": False,
         "has_p": True,
-        "init_rst": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201701010000.d01.nc"),
+        "init_rst": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201701010000.d01.nc"),
         "style": "flat"
     },
     "DA_nocdf": {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020"),
         "is_ensemble": True,
         "is_da": True,
         "has_p": True,
-        "init_rst": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201701010000.d01.nc"),
+        "init_rst": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201701010000.d01.nc"),
         "style": "hierarchical"
     },
     "DA_nocdf_nowilt": {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2017/DA_nocdf_nowilt_2017"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2017/DA_nocdf_nowilt_2017"),
         "is_ensemble": True,
         "is_da": True,
         "has_p": True,
-        "init_rst": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201701010000.d01.nc"),
+        "init_rst": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201701010000.d01.nc"),
         "style": "flat"
     }
 }
@@ -170,7 +170,7 @@ for m in range(1, 13):
     month_date_ranges[m] = (start_ts, end_ts)
 
 # Extraction unperturbed P (OPL)
-opl_dir = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020")
+opl_dir = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020")
 all_opl_hist = sorted(glob.glob(os.path.join(opl_dir, "output/*/SURFACEMODEL/*/LIS_HIST_*.d01.nc")))
 opl_files_by_month = {m: [] for m in range(1, 13)}
 for f in all_opl_hist:

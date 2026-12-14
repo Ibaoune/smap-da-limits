@@ -226,17 +226,17 @@ def load_noahmp_monthly_et(exp_name, year):
     Extrait les 12 grilles mensuelles d'ET (mm/mois) pour une expérience et une année donnée.
     """
     if exp_name == "OPL":
-        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020/output/{year}-*/**/LIS_HIST_*.d01.nc")
+        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020/output/{year}-*/**/LIS_HIST_*.d01.nc")
     elif exp_name == "DA_nocdf":
-        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/{year}-*/**/LIS_HIST_*.d01.nc")
+        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/{year}-*/**/LIS_HIST_*.d01.nc")
     elif exp_name == "DA_cdf":
-        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/DA_cdf_noirr_2016_2020/output/{year}-*/**/LIS_HIST_*.d01.nc")
+        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/DA_cdf_noirr_2016_2020/output/{year}-*/**/LIS_HIST_*.d01.nc")
     elif exp_name == "OL_DAIC":
-        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_{year}/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc")
+        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_{year}/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc")
     elif exp_name == "ENS_OPL":
-        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_{year}/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc")
+        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_{year}/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc")
     elif exp_name == "DA_nocdf_nowilt":
-        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_{year}/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc")
+        src_pattern = os.path.join(BASE_DIR, f"experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_{year}/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc")
     else:
         raise ValueError(f"Expérience inconnue: {exp_name}")
     

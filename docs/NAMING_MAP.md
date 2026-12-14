@@ -54,7 +54,7 @@ This file is the **single authoritative cross-reference** between legacy interna
 | `40_figS02_highfreq_applied_vs_archived_increments.py` | `NoahMP_Morocco/paper1/scripts/fig_Sb.py` | Paths via `paths.yaml`; reads script-16 outputs; writes `results/supplementary_figures/figS02_*`. |
 | `41_figS03_normalized_innovations_and_spread.py` | `NoahMP_Morocco/paper1/scripts/fig_Sc.py` | Paths via `paths.yaml`; reads script-17 outputs; writes `results/supplementary_figures/figS03_*`. |
 | `42_figS04_lalla_chafia_innovations_and_baseflow.py` | `NoahMP_Morocco/paper1/scripts/fig_Sd.py` | Paths via `paths.yaml`; reads scripts 14-15 outputs; writes `results/supplementary_figures/figS04_*`. |
-| `99_reproducibility_check.py` | *(New)* | Compares regenerated tables and figures against `NoahMP_Morocco/paper1/{tables,figures}/`. |
+| `99_reproducibility_check.py` | *(New)* | Compares regenerated tables and figures against the local reference archive in `data/reference/{tables,figures}/` (copied from `NoahMP_Morocco` tag `smap-da-sims-v1`). |
 
 ---
 
@@ -121,3 +121,18 @@ This file is the **single authoritative cross-reference** between legacy interna
 | `docs/NAMING_MAP.md` | New provenance table |
 
 Excluded from git (contain observed ABH discharge/rainfall statistics): `P1_SCIENTIFIC_CLOSURE.md`, `P1_EVIDENCE_MATRIX.md`, `REPORT_A*.md`, `REPORT_FINAL*.md`, `REPORT_LOT*.md`, `REPORT_NIGHT*.md`, `REPORT_JOUR1.md`, `02_FORCING_STATIC_NOAHMP.md`.
+
+---
+
+## 5. Simulation Directory Renaming in `NoahMP_Morocco`
+
+Following the functional renaming of `NoahMP_Morocco/experiments/NorthMor/` (see `NoahMP_Morocco/docs/NAMING_MAP.md`), all inputs in `configs/paths.yaml` and `scripts/` point to the descriptive simulation paths below, while validation reference archives and pre-extracted routing streamflow caches are stored locally inside `data/reference/` (git-ignored):
+
+| Legacy path (`NoahMP_Morocco`, tag `smap-da-sims-v1`) | Current path | Role in `smap-da-limits` |
+|---|---|---|
+| `experiments/NorthMor/SPINUP/` | `NoahMP_Morocco/experiments/NorthMor/spinup_reference_2005_2015/` | 11-year open-loop reference spin-up (`2005–2015`) |
+| `experiments/NorthMor/matrix_2016_2020/` | `NoahMP_Morocco/experiments/NorthMor/smap_assimilation_2016_2020/` | Production `OPL`, `DA_cdf`, `DA_nocdf` (`2016–2020`) and `sensitivity_2018/` ablation runs |
+| `experiments/NorthMor/routing/cache_streamflow_2017/` | `smap-da-limits/data/reference/routing_streamflow_caches/2017/` | Frozen 2017 HyMAP-2 streamflow cache (`MANIFEST_sha256.tsv`) |
+| `experiments/NorthMor/routing/cache_streamflow_2018/` | `smap-da-limits/data/reference/routing_streamflow_caches/2018/` | Frozen 2018 HyMAP-2 streamflow cache (`MANIFEST_sha256.tsv`) |
+| `paper1/{tables,figures}/` | `smap-da-limits/data/reference/{tables,figures}/` | Frozen reference deliverables for `99_reproducibility_check.py` |
+| `scripts/smap_da_limits/` *(runtime write side-effect of script 24)* | `smap-da-limits/results/scripts_internal/` | Internal script archive written strictly inside `results/` |

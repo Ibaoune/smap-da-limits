@@ -44,7 +44,7 @@ import netCDF4 as nc
 BASE_DIR = str(PATHS.noahmp_root)
 ROUTING_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/routing")
 TABLES_DIR = OUT_TABLES_DIR
-CACHE_DIR = os.path.join(ROUTING_DIR, "cache_streamflow_2018")
+CACHE_DIR = str(PATHS.input_key("routing_cache_2018"))
 os.makedirs(TABLES_DIR, exist_ok=True)
 os.makedirs(CACHE_DIR, exist_ok=True)
 

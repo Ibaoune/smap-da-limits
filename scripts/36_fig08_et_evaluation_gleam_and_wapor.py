@@ -124,12 +124,12 @@ def main():
 
     # ── 2. Load Simulation Monthly ET ──────────────────────────────────────────
     exp_configs = [
-        ('OL_DAIC', 'experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
-        ('ENS_OPL', 'experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
-        ('ENS_corr', 'experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
-        ('DA_nocdf', 'experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-{m:02d}/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
-        ('DA_corr', 'experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
-        ('DA_nocdf_nowilt', 'experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
+        ('OL_DAIC', 'experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
+        ('ENS_OPL', 'experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
+        ('ENS_corr', 'experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
+        ('DA_nocdf', 'experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-{m:02d}/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
+        ('DA_corr', 'experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
+        ('DA_nocdf_nowilt', 'experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/2018{m:02d}/LIS_HIST_*.nc'),
     ]
 
     sim_monthly = {}

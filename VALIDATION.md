@@ -140,3 +140,31 @@ All 43 scripts were diffed against their archived originals; only the 7 scripts 
 | `17_normalized_innovations_and_ensemble_spread.py` | Replaces external `pd.read_csv(audit_wb_csv).set_index("month")` with `df_audit_wb` assembled directly from script-05 `water_balance_corrected_2018_monthly.csv` indexed by `year_month`. | Removes dependency on external pre-rounded monthly water-balance CSV. | `nov_dec_2018_water_balance_gap.csv` (`<= 0.002 mm`), `nowilt_gap_monthly_distribution_2018.csv` (`<= 0.063 mm`), `comparison_da_nocdf_vs_nostate_mam2018.csv` (`<= 0.03 mm`), `figS03` (`<= 0.03 mm`). |
 | `31_fig03_wilting_qc_selection_bias.py` | `if line.startswith("# PARTIE A"):` -> `if line.startswith("# PARTIE A") or line.startswith("# PART_A"):` (and same for `B`). | Matches English section markers written by script `03`. | `fig03` (`EXACT_BYTES`). |
 
+---
+
+## 7. Revalidation after simulation-directory renaming (`2026-12-14`)
+
+Following the functional renaming of `NoahMP_Morocco/experiments/NorthMor/` (see `docs/NAMING_MAP.md` Section 5 for the pre-renaming crosswalk), local archiving of the 2017–2018 routing streamflow caches into `data/reference/routing_streamflow_caches/` (SHA-256 verified in `data/reference/routing_streamflow_caches/MANIFEST_sha256.tsv`), and the fix in `scripts/24_drydown_robustness_and_groundwater_budget.py` redirecting its internal script copy from the simulation repository into `results/scripts_internal/`, the entire workflow was re-executed from scratch into a fresh `results/` directory:
+
+| Order | SLURM Job ID | Job script / scope | State | Exit code | Elapsed | Notes |
+|---:|---:|---|---|---|---:|---|
+| 1 | `8604370` | `jobs/job_01_caches_and_drydown.slurm` (`01`–`04`) | `COMPLETED` | `0:0` | `00:11:30` | Full cache rebuild from renamed `NOAHMP_ROOT` |
+| 2 | `8604371` | `jobs/job_02_water_balance_and_fluxes.slurm` (`05`–`11`) | `COMPLETED` | `0:0` | `00:15:56` | All 2017/2018 water-balance & ET tables |
+| 3 | `8604372` | `jobs/job_03_streamflow_and_increments.slurm` (`12`–`17`, incl. `14a`/`14b`) | `COMPLETED` | `0:0` | `00:23:07` | Reads `data/reference/routing_streamflow_caches/` |
+| 4a | `8604373` | `jobs/job_04_process_diagnostics_part1.slurm` (`18`–`21` completed; `22` hit 4 h limit) | `TIMEOUT` | `0:0` | `04:00:15` | Transient Lustre I/O slowdown during IMERG extraction (`0.2 j/s`); MERRA-2 cache completed |
+| 4b | `8607257` | Dedicated rerun of `scripts/22_precipitation_forcing_evaluation.py` | `COMPLETED` | `0:0` | `00:19:12` | Clean Lustre throughput (`~6 j/s`); all `A3_*` tables & figures generated |
+| 5 | `8604374` | `jobs/job_05_process_diagnostics_part2.slurm` (`23`–`28`, incl. fixed script `24`) | `COMPLETED` | `0:0` | `00:33:46` | Confirmed no script directory was created in `NOAHMP_ROOT` |
+| 6 | `8607258` | `jobs/job_06_manuscript_figures_and_check.slurm` (`25`, `29`, `30`–`42`, `99`) | `COMPLETED` | `0:0` | `00:09:33` | All 13 manuscript figures + automated check |
+
+### Reproducibility Check Results (`99_reproducibility_check.py` and `results/` vs. `results_before_rename/`)
+
+- **Against `data/reference/{tables,figures}/` (156/156 deliverables):** Exact same aggregate classification as Section 1 — **0 missing**, **0 new discrepancies**, **0 regressions**:
+  - `figures` (`38`): `16 EXACT_PIXELS`, `12 PIXEL_DIFF`, `10 SIZE_DIFF` (identical to pre-rename).
+  - `figure_data` (`13`): `3 EXACT_BYTES`, `3 REPRODUCED`, `1 SHAPE_DIFF`, `3 DIFF`, `3 PARSE_DIFF` (identical to pre-rename).
+  - `tables` (`105`): `81 REPRODUCED` (`61 EXACT_BYTES` + `20 REPRODUCED <= 1e-6`, vs. `66 + 15` pre-rename; the 5 tables shifting from `EXACT_BYTES` to `REPRODUCED` with `max_rel_diff = 0.0` are `A4_groundwater_monthly_2018.csv`, `A4b_soil_param_provenance.csv`, `contrasts_definition.csv`, `experiment_definitions_2018.csv`, and `A6b_increments_written_vs_applied.csv`, strictly due to updated `smap_assimilation_2016_2020` provenance strings) and `24 EXPLAINED DIFFERENCE` (identical set of 24 tables).
+- **Direct comparison `results/` vs. `results_before_rename/`:**
+  - **42/42 PNG figures:** `100% PIXEL_EXACT` (`0` differing pixels).
+  - **5/5 NPZ caches:** `100% PASS` (`<= 1e-6`).
+  - **125/126 CSV tables:** `100% PASS` (`<= 1e-6`); the single remaining table (`streamflow_and_catchments/A2_flow_partition_runs.csv`) improved on its cross-check control columns (`diff_TotalRunoff_vs_upstream_cb_mm` dropped from `341.43 mm` to `0.0001 mm` and `diff_ET_vs_upstream_cb_mm` from `27.33 mm` to `-0.0002 mm`) because `job_04` now executed strictly after the updated `job_03` (`14a`–`14b`).
+- **Cleanup:** `results_before_rename/` removed after verification; legacy side-effect script folder inside `NOAHMP_ROOT` verified absent.
+

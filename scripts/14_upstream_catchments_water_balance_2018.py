@@ -116,7 +116,7 @@ for cid, (cname, ccells) in catchments.items():
 dz = np.array([0.1, 0.3, 0.6, 1.0])
 
 # Mapping des 16030 tuiles vers (121, 181)
-f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
+f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
 with nc.Dataset(f_sample) as ds:
     lat_tile = ds['lat'][:]
     lon_tile = ds['lon'][:]
@@ -140,7 +140,7 @@ def read_restart_stock(fp):
         return stock_2d
 
 monthly_P = {cid: [] for cid in catchments}
-opl_dir = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020")
+opl_dir = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020")
 for m in range(1, 13):
     m_lbl = f"2018-{m:02d}"
     opl_files = sorted(glob.glob(os.path.join(opl_dir, f"output/{m_lbl}/SURFACEMODEL/*/LIS_HIST_*.d01.nc")))
@@ -153,18 +153,18 @@ for m in range(1, 13):
 
 NEW_EXPS = {
     "ENS_corr": {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018"),
         "remap_dir": os.path.join(BASE_DIR, "experiments/NorthMor/routing/runoff_remap_180x120/ENS_corr_2018/SURFACEMODEL"),
         "is_da": False
     },
     "DA_corr": {
-        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018"),
+        "dir": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018"),
         "remap_dir": os.path.join(BASE_DIR, "experiments/NorthMor/routing/runoff_remap_180x120/DA_corr_2018/SURFACEMODEL"),
         "is_da": True
     }
 }
 
-rst_init = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
+rst_init = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
 
 new_stocks = {}
 for exp, cfg in NEW_EXPS.items():

@@ -41,9 +41,9 @@ import pandas as pd
 
 BASE_DIR = str(PATHS.noahmp_root)
 TABLES_DIR = OUT_TABLES_DIR
-DIAG_BASE = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/diag_mech")
+DIAG_BASE = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/diag_mech")
 LDT_FILE = os.path.join(BASE_DIR, "experiments/NorthMor/routing/ldt_hymap/lis_input_corrigee.d01.nc")
-RST_PATH = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/201802/LIS_RST_NOAHMP401_201802282345.d01.nc")
+RST_PATH = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/201802/LIS_RST_NOAHMP401_201802282345.d01.nc")
 
 with nc.Dataset(LDT_FILE) as ds:
     flow_x = ds["HYMAP_flow_direction_x"][:]

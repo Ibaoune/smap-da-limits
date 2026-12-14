@@ -60,12 +60,12 @@ LDT_FILE = os.path.join(BASE_DIR, "experiments/NorthMor/routing/ldt_hymap/lis_in
 LIS_INPUT = os.path.join(BASE_DIR, "data/lis_input/lis_input_NorthMor_5km.nc")
 SOILPARM_PATH = os.path.join(BASE_DIR, "data/land_params/noahmp401_parms/SOILPARM.TBL")
 SMAP_DIR = os.path.join(BASE_DIR, "data/observations/SMAP_SPL3SMP_E")
-DAOBS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/DAOBS")
-EXP_ENS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018")
-EXP_DA_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018")
+DAOBS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/DAOBS")
+EXP_ENS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018")
+EXP_DA_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018")
 REF_COMPARISON_CSV = str(PATHS.find_result("smap_assimilated_obs_comparison_2018.csv", "increments_and_spread"))
 
-INIT_RESTART = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
+INIT_RESTART = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
 days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 MONTH_END_RESTARTS_DA = [
     os.path.join(EXP_DA_DIR, f"output/SURFACEMODEL/2018{m:02d}/LIS_RST_NOAHMP401_2018{m:02d}{dim:02d}2345.d01.nc")
@@ -303,7 +303,7 @@ reconcil_rows.append({
     "element": "Jours avec fichiers DAOBS",
     "description": "Nombre de jours calendaires en 2018 avec au moins un fichier DAOBS",
     "valeur_ou_statut": len(days_files),
-    "reference_code": "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/DAOBS"
+    "reference_code": "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/DAOBS"
 })
 reconcil_rows.append({
     "element": "Jours sans fichier DAOBS",
@@ -729,7 +729,7 @@ print("  Chargement des séries journalières pour DA_corr...")
 flux_da = load_daily_series(EXP_DA_DIR)
 
 # 2. Restarts pour la fermeture mensuelle
-f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
+f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
 with nc.Dataset(f_sample) as ds:
     lat_tile = ds["lat"][:]
     lon_tile = ds["lon"][:]

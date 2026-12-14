@@ -147,17 +147,17 @@ for rname, rmask in REGIONS.items():
 # 2. Chargement des sorties journalières des 6 runs 2018
 print("\n>>> [2/5] Chargement des sorties journalières 2018 (365 jours par run)...")
 RUNS_2018 = OrderedDict([
-    ("OL_DAIC", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": False}),
-    ("ENS_OPL", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
-    ("ENS_corr", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
-    ("DA_nocdf", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-*/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
-    ("DA_nocdf_nowilt", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
-    ("DA_corr", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
+    ("OL_DAIC", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": False}),
+    ("ENS_OPL", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_OPL_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
+    ("ENS_corr", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
+    ("DA_nocdf", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/2018-*/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
+    ("DA_nocdf_nowilt", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_nocdf_nowilt_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
+    ("DA_corr", {"pattern": os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/SURFACEMODEL/**/LIS_HIST_*.d01.nc"), "has_gws": True}),
 ])
 
 # État initial au 2018-01-01 00:00 (défini depuis les sorties ou restarts)
-f_init_opl = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/OPL_noirr_2016_2020/output/2017-12/SURFACEMODEL/201801/LIS_HIST_201801010000.d01.nc")
-f_init_da = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/output/2017-12/SURFACEMODEL/201801/LIS_HIST_201801010000.d01.nc")
+f_init_opl = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/OPL_noirr_2016_2020/output/2017-12/SURFACEMODEL/201801/LIS_HIST_201801010000.d01.nc")
+f_init_da = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/output/2017-12/SURFACEMODEL/201801/LIS_HIST_201801010000.d01.nc")
 
 with nc.Dataset(f_init_opl) as ds:
     sm_init_opl = ds.variables["SoilMoist_tavg"][:].squeeze()

@@ -59,11 +59,11 @@ os.makedirs(FIGURES_DIR, exist_ok=True)
 LDT_FILE = os.path.join(BASE_DIR, "experiments/NorthMor/routing/ldt_hymap/lis_input_corrigee.d01.nc")
 LIS_INPUT = os.path.join(BASE_DIR, "data/lis_input/lis_input_NorthMor_5km.nc")
 SMAP_DIR = os.path.join(BASE_DIR, "data/observations/SMAP_SPL3SMP_E")
-DAOBS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/DAOBS")
-EXP_ENS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018")
-EXP_DA_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018")
+DAOBS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/DAOBS")
+EXP_ENS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018")
+EXP_DA_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018")
 
-INIT_RESTART = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
+INIT_RESTART = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
 days_in_month = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 MONTH_END_RESTARTS_ENS = [
     os.path.join(EXP_ENS_DIR, f"output/SURFACEMODEL/2018{m:02d}/LIS_RST_NOAHMP401_2018{m:02d}{dim:02d}2345.d01.nc")
@@ -336,7 +336,7 @@ flux_ens = load_daily_fluxes(EXP_ENS_DIR)
 flux_da = load_daily_fluxes(EXP_DA_DIR)
 
 # 3. Restarts pour la fermeture exacte du bilan
-f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
+f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
 with nc.Dataset(f_sample) as ds:
     lat_tile = ds["lat"][:]
     lon_tile = ds["lon"][:]

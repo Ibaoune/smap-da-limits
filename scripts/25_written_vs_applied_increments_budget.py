@@ -127,7 +127,7 @@ for cname, ccells in catchments.items():
     weights_181[cname] = w181 / np.sum(w181)
 
 # Mapping tuiles LIS vers (121, 181)
-f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
+f_sample = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/OL_DAIC_2018/restart/LIS_RST_NOAHMP401_201801010000.d01.nc")
 with nc.Dataset(f_sample) as ds:
     lat_tile = ds["lat"][:]
     lon_tile = ds["lon"][:]
@@ -157,7 +157,7 @@ for dim in days_in_month:
 # =============================================================================
 print("\n>>> [2/5] TÂCHE 1: Structure et nature des fichiers d'incréments...")
 
-sample_incr_fp = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018/output/EnKF/201801/LIS_DA_EnKF_201801010600_incr.a01.d01.nc")
+sample_incr_fp = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018/output/EnKF/201801/LIS_DA_EnKF_201801010600_incr.a01.d01.nc")
 
 t1_rows = []
 
@@ -279,10 +279,10 @@ print(f"  [OK] Table {out_t2_csv} enregistrée ({len(df_t2)} lignes).")
 print("\n>>> [4/5] Traitement des bilans mensuels, incréments écrits vs appliqués et nappe...")
 
 # Restarts mensuels pour ENS_corr et DA_corr
-EXP_ENS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/ENS_corr_2018")
-EXP_DA_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/sensitivity_2018/DA_corr_2018")
+EXP_ENS_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/ENS_corr_2018")
+EXP_DA_DIR = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/sensitivity_2018/DA_corr_2018")
 
-INIT_RESTART = os.path.join(BASE_DIR, "experiments/NorthMor/matrix_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
+INIT_RESTART = os.path.join(BASE_DIR, "experiments/NorthMor/smap_assimilation_2016_2020/DA_nocdf_noirr_2016_2020/restarts/surf/LIS_RST_NOAHMP401_201801010000.d01.nc")
 
 MONTH_END_RESTARTS_ENS = [
     os.path.join(EXP_ENS_DIR, f"output/SURFACEMODEL/2018{m:02d}/LIS_RST_NOAHMP401_2018{m:02d}{dim:02d}2345.d01.nc")
