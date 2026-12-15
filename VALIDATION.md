@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-13  
 **Environment:** Conda `postproc_env` (Python 3.11.15; exported in `environment.yml`)  
-**Simulation reference:** `NoahMP_Morocco` (branch `hydro-ref-hymap3`, target tag `smap-da-sims-v1`)  
+**Simulation reference:** `NoahMP_Morocco` (branch `main`, tag `smap-da-sims-v1`)  
 **Verification script:** `scripts/99_reproducibility_check.py`  
 **Tolerance criterion:** Tables identical or maximum relative numeric difference `<= 1e-6` (`REPRODUCED`); figures verified via underlying data tables and pixel-by-pixel comparison. No observed ABH hydrometric or station rainfall values appear in this report.
 

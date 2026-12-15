@@ -2,7 +2,7 @@
 
 This file is the **single authoritative cross-reference** between legacy internal names in `NoahMP_Morocco` / `smap-xai-audit` and the functional, phase-code-free names adopted in `smap-da-limits`.
 
-**Simulation Repository Reference:** `NoahMP_Morocco` (tag `smap-da-sims-v1`, branch `hydro-ref-hymap3`).
+**Simulation Repository Reference:** `NoahMP_Morocco` (tag `smap-da-sims-v1`, branch `main`).
 
 ---
 
