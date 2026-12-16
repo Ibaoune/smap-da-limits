@@ -1,0 +1,16 @@
+year,run,region,ET_total_bias_mm,E_sol_vs_Eb,T_vs_Et,E_canopee_vs_Ei,variation_abs_bias_vs_OPL_mm,n_cells
+2016,OPL,Domaine complet,25.57,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),-,4201
+2016,DA_nocdf,Domaine complet,29.11,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),3.53,4201
+2016,DA_cdf,Domaine complet,88.73,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),63.15,4201
+2017,OPL,Domaine complet,57.27,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),-,4201
+2017,DA_nocdf,Domaine complet,43.12,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),-14.15,4201
+2017,DA_cdf,Domaine complet,107.49,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),50.22,4201
+2018,OPL,Domaine complet,79.51,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),-,4201
+2018,DA_nocdf,Domaine complet,27.75,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),-51.75,4201
+2018,DA_cdf,Domaine complet,94.86,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),15.35,4201
+2019,OPL,Domaine complet,39.39,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),-,4201
+2019,DA_nocdf,Domaine complet,25.48,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),-13.9,4201
+2019,DA_cdf,Domaine complet,94.42,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),55.03,4201
+2020,OPL,Domaine complet,23.4,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),-,4201
+2020,DA_nocdf,Domaine complet,32.06,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),8.66,4201
+2020,DA_cdf,Domaine complet,107.2,absent (Eb non disponible sur disque),absent (Et non disponible sur disque),absent (Ei non disponible sur disque),83.8,4201

@@ -1,0 +1,7 @@
+period,pair,pair_description,Delta_P_mm,Delta_ET_mm,Delta_Qs_mm,Delta_Qsb_mm,Delta_TotalRunoff_mm,Delta_Delta_S_mm,Delta_Incr_EnKF_mm,Delta_Residu_mm
+ANNUAL_2017,ENS_OPL - OL_DAIC,Effet ensemble production 2017,0.44,58.75,0.28,2.85,3.12,0.22,0.0,-61.65
+ANNUAL_2017,DA_nocdf - ENS_OPL,Effet observations production 2017,0.0,-50.63,0.24,4.45,4.71,-12.91,-78.64,-19.81
+ANNUAL_2017,DA_nocdf_nowilt - DA_nocdf,Effet filtre fletrissement 2017,0.0,-29.75,0.02,-0.02,-0.02,-1.46,-58.28,-27.05
+JJA_2017,ENS_OPL - OL_DAIC,Effet ensemble production 2017,0.05,15.92,0.02,0.43,0.45,-0.45,0.0,-15.86
+JJA_2017,DA_nocdf - ENS_OPL,Effet observations production 2017,0.0,1.25,0.0,0.35,0.35,7.68,3.77,-5.52
+JJA_2017,DA_nocdf_nowilt - DA_nocdf,Effet filtre fletrissement 2017,0.0,-8.26,0.01,0.04,0.05,0.27,-14.11,-6.16

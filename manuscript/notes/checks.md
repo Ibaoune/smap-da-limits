@@ -171,3 +171,89 @@ Toutes les simulations partagent le domaine `NorthMor` (`121 × 181`, `0,05°`, 
   - Pour un échantillon gaussien de taille $N = 20$, l'étendue attendue vaut environ $3{,}73\,\sigma$, donc **le champ `ensspread_*` ne doit jamais être interprété ni comparé comme un écart-type $\sigma$ sans cette précision**.
 - **Fichier `LIS_DA_EnKF_*_innov.*.nc` (`forecast_sigma_01`) :**
   - Dans `enkf_Mod.F90:434-436, 847-848`, la variable nommée `forecast_sigma_01` contient en réalité la **variance prédictive d'ensemble** `diag(H P H^T)` calculée par `row_variance` (en `(m³/m³)²`, *avant* racine carrée), tandis que `ninnov_01` divise l'innovation par $\sqrt{\mathrm{diag}(H P H^T) + \sigma_{\mathrm{obs}}^2}$ (`enkf_Mod.F90:437-439`, avec $\sigma_{\mathrm{obs}} = 0{,}04\ \mathrm{m^3\,m^{-3}}$).
+
+---
+
+## 5. Vérifications complémentaires : perturbations, `nmetforc = 2`, bug `LIS_metforcingMod.F90` et conventions de signe des résidus
+
+### 5a. Paramètres de forçage et fréquences de perturbation dans les `lis.config` de production (2016–2020)
+
+Vérifié dans `NoahMP_Morocco/experiments/NorthMor/smap_assimilation_2016_2020/` :
+- `OPL_noirr_2016_2020/generated/configs/lis_opl_noirr_2016-01.config`
+- `DA_nocdf_noirr_2016_2020/generated/configs/lis_DA_SMAP_nocdf_noirr_2016-01.config`
+- `DA_cdf_noirr_2016_2020/generated/configs/lis_DA_SMAP_cdf_noirr_2016-01.config`
+
+| Paramètre `lis.config` | `OPL_noirr` (fichier:ligne) | `DA_nocdf_noirr` (fichier:ligne) | `DA_cdf_noirr` (fichier:ligne) |
+| :--- | :--- | :--- | :--- |
+| `Number of met forcing sources` | `2` (`:12`) — `"MERRA2" "GPM IMERG"` (`:14`) | `2` (`:12`) — `"MERRA2" "GPM IMERG"` (`:14`) | `2` (`:12`) — `"MERRA2" "GPM IMERG"` (`:14`) |
+| `Blending method for forcings` | `overlay` (`:13`) | `overlay` (`:13`) | `overlay` (`:13`) |
+| `Forcing perturbation algorithm` | `"none"` (`:155`) | `"GMAO scheme"` (`:167`) | `"GMAO scheme"` (`:167`) |
+| `State perturbation algorithm` | `"none"` (`:156`) | `"GMAO scheme"` (`:168`) | `"GMAO scheme"` (`:168`) |
+| `Forcing perturbation frequency` | `"1hr"` (`:163`, inactif car `"none"`) | **`"1hr"`** (`:175`) | **`"1hr"`** (`:175`) |
+| `State perturbation frequency` | `"3hr"` (`:167`, inactif car `"none"`) | **`"3hr"`** (`:179`) | **`"3hr"`** (`:179`) |
+| `Observation perturbation frequency` | `"6hr"` (`:171`, inactif) | `"6hr"` (`:183`) | `"6hr"` (`:183`) |
+
+---
+
+### 5b. Effet de `Number of met forcing sources = 2` sur les membres de référence (10 et 20) et perturbation du membre 10
+
+Avec `LIS_rc%nensem(n) = 20` et `LIS_rc%nmetforc = 2`, la taille de sous-groupe vaut `nxx = 20 / 2 = 10` :
+
+1. **Perturbations d'état (`src/lisf/lis/core/LIS_lsmMod.F90:1181-1231`) :**
+   - `nxx = LIS_rc%nensem(n)/LIS_rc%nmetforc` (`:1181`, soit `10`).
+   - Dans la boucle `do f = 1, LIS_rc%nmetforc` (`:1183` pour l'application des perturbations, `:1212` pour le recentrage de Ryu), le membre de référence est `t_unpert = (i-1)*LIS_rc%nensem(n) + f*nxx` (`:1184, :1213`), soit **le membre 10 (`f = 1`) et le membre 20 (`f = 2`)**.
+   - Les membres 10 et 20 sont tous deux exclus des perturbations d'état (`if (m.ne.nxx)` aux lignes `:1190` et `:1198`) et servent de référence pour les groupes `1..9` et `11..19`.
+2. **Perturbations de forçage (`src/lisf/lis/core/LIS_metforcingMod.F90:1426-1470`) :**
+   - **Oui, le membre 10 reçoit un forçage perturbé.** Dans la boucle d'application des perturbations (`do m = 1, LIS_rc%nensem(n)`, lignes `:1428-1447`), seule la condition `if (m.ne.LIS_rc%nensem(n))` (`:1432` pour les perturbations additives, `:1440` pour les perturbations multiplicatives) est vérifiée. Seul le **membre 20** est donc laissé non perturbé en forçage ; **le membre 10 est perturbé comme les membres 1–9 et 11–19**.
+   - Immédiatement après, dans la boucle de recentrage des forçages (`:1450-1469`), `nxx = LIS_rc%nensem(n)/LIS_rc%nmetforc` (`:1451`, soit `10`) définit `t_unpert = (j-1)*LIS_rc%nensem(n) + f*nxx` (`:1456`), c'est-à-dire **les membres 10 (`f = 1`) et 20 (`f = 2`)** comme références. Le groupe 1 (`m = 1..9`) est donc recentré sur un **membre 10 dont le forçage a été perturbé**, alors que le membre 20 sert de référence non perturbée pour `f = 2`.
+3. **Recentrage interne Noah-MP (`src/lisf/lis/surfacemodels/land/noahmp.4.0.1/da_soilm/noahmp401_setsoilm.F90:361-405, 869-908`) :**
+   - Contrairement à `LIS_lsmMod.F90` et `LIS_metforcingMod.F90`, `noahmp401_setsoilm.F90` ne divise pas l'ensemble par `LIS_rc%nmetforc` : il fixe `t_unpert = i + LIS_rc%nensem(n) - 1` (**membre 20 uniquement**, `:374` et `:882`) et boucle sur `m = 1, LIS_rc%nensem(n)-1` (`1..19`, `:377` et `:885`).
+
+---
+
+### 5c. Bug d'indexation dans `LIS_metforcingMod.F90:1457-1466` (`(k-1)*nxx + m` avec `k = 1`)
+
+**Oui, confirmé.** Dans `src/lisf/lis/core/LIS_metforcingMod.F90` :
+- `k = 1` est codé en dur à la ligne **`:1368`** (`k = 1`) et n'est jamais mis à jour dans la boucle de recentrage `do f = 1, LIS_rc%nmetforc` (`:1454-1468`).
+- Au moment du calcul de l'écart moyen `delta` (`:1457-1461`) :
+  ```fortran
+  do m = 1, nxx-1
+     t = (j-1)*LIS_rc%nensem(n) + (k-1)*nxx + m   ! ligne 1458 : utilise k (= 1) au lieu de f !
+     delta = delta + (forcvar(t) - forcvar(t_unpert)) ! ligne 1459
+  enddo
+  ```
+  Lorsque `f = 2` (second groupe, membres `11..19`, avec `t_unpert` = membre 20 à la ligne `:1456`), l'expression `(k-1)*nxx + m` vaut toujours `0 + m` (`m = 1..9`). **L'écart moyen `delta` du second groupe est donc calculé sur les membres du premier groupe (`1..9`) par rapport au membre 20.**
+- Ensuite, la boucle de correction (`:1463-1467`) utilise correctement `f` (`t = (j-1)*LIS_rc%nensem(n) + (f-1)*nxx + m`, ligne `:1464`) et soustrait ce `delta` erroné aux **membres 11–19** (`:1465-1466`).
+
+---
+
+### 5d. Convention de signe du résidu du bilan d'eau dans chacune des 22 tables de `manuscript/data/existing/`
+
+Les 22 tables copiées dans `manuscript/data/existing/` se répartissent en trois cas (tous vérifiés dans le code source des scripts générateurs) :
+
+#### Cas 1 — Résidu hydrologique standard sans incréments EnKF : $R = P - ET - Q_s - Q_{sb} - \Delta S$
+(**$R < 0$ = eau nette AJOUTÉE** au système ; **$R > 0$ = eau nette RETIRÉE** ; l'inverse $-R = \Delta S - (P - ET - Q_s - Q_{sb})$ vaut $> 0$ pour un ajout d'eau) :
+1. `water_balance_corrected_2018_annual.csv` (`scripts/05_water_balance_2018.py:229`) : `WaterBalance_Residual_mm = P - ET - (Qs + Qsb) - Delta_S`. *Attention* : `Residual_minus_Incr_mm = WaterBalance_Residual_mm - Incr_Total_mm` (`:234`), où `Incr_Total_mm` est positif pour un ajout d'eau ; comme `R` est de signe opposé aux incréments, la soustraction additionne leurs amplitudes (ex. `DA_corr` : `+152.39 - (-483.48) = +635.87 mm`).
+2. `water_balance_corrected_2018_monthly.csv` (`scripts/05_water_balance_2018.py:229`) : même convention que ci-dessus (`WaterBalance_Residual_mm = P - ET - Q - Delta_S`).
+3. `clean_differences_2018.csv` (`scripts/05_water_balance_2018.py:375`) : `delta_Residual_mm = R_B - R_A` avec le même $R$ ; `residual_gap_vs_incr_mm = delta_Residual_mm - delta_Incr_Total_mm`.
+4. `march2018_ryu_test.csv` (`scripts/07_perturbation_bias_correction_test_march2018.py:183`) : `Residu_mm = (P - ET - Qs - Qsb) - dStock`.
+5. `march2018_mechanism_budget.csv` (`scripts/08_mechanism_budget_ensemble_march2018.py:192-194`) : `R_mm = P - ET - Q - dStock` ($< 0$ = ajout) ; `minus_R_mm = -R_mm` ($> 0$ = ajout) ; tous les termes d'opérations (`w_pert_mm`, `w_ryu_mm`, `w_qc_mm`, `w_mid_mm`, `w_rec_mm`, `w_sum_mm`) sont **positifs pour un ajout d'eau** ; `gap_minusR_minus_sum_mm = minus_R_mm - w_sum_mm`.
+6. `march2018_mechanism_budget_da.csv` (`scripts/09_mechanism_budget_assimilation_march2018.py:294-296`) : même convention (`R_mm = P - ET - Q - dStock`, `minus_R_mm = -R_mm`, tous les `w_*` positifs = ajout d'eau, `gap_minusR_minus_sum_mm = minus_R_mm - w_sum_mm`).
+7. `A6_annual_budget.csv` (`scripts/28_interannual_variability_2016_2020.py:448-450`) : `residual_mm = P - ET - Qs - Qsb - Delta_S_total` ($< 0$ = ajout) ; `applied_increment_mm = -residual_mm` ($> 0$ = ajout).
+8. `A6_annual_contrasts.csv` (`scripts/28_interannual_variability_2016_2020.py:506`) : `delta_residual_mm = residual_DA - residual_OPL` avec le même $R$ (`< 0` = DA ajoute plus d'eau qu'OPL).
+9. `A4c_increments_written_vs_applied.csv` (`scripts/25_written_vs_applied_increments_budget.py:493,512,519,592`) : `da_applied_incr_mm` et `ens_applied_incr_mm` valent $\Delta S_{\text{tot}} - (P - ET - Q_s - Q_{sb}) = -R$ ($> 0$ = eau ajoutée) ; `diff_written_minus_applied_mm = written_incr_total_net_mm - da_applied_incr_mm` ; `a2_water_balance_residual_mm` reprend `WaterBalance_Residual_mm` ($= +R = -\text{da\_applied\_incr\_mm}$).
+10. `A6b_increments_written_vs_applied.csv` (`scripts/29_interannual_increments_and_wapor_reconciliation.py:272,297`) : `applied_increment_mm = -R` ($> 0$ = eau ajoutée, issu de `A6_annual_budget.csv` / `A4c`) ; `diff_written_minus_applied_mm = written_incr_total_net_mm - applied_increment_mm`.
+
+#### Cas 2 — EXCEPTION CRITIQUE (tables 2017) : résidu INCLUANT `+ Incr_EnKF`
+11. `water_balance_2017_annual.csv` (`scripts/06_water_balance_2017_comparison.py:274,318,358`) :
+    - **`Residu_mm = P - ET - TotalRunoff - Delta_S + Incr_EnKF`** (ajoute `+ Incr_EnKF` !).
+    - Pour `OL_DAIC` (`-3.75 mm`) et `ENS_OPL` (`-65.40 mm`), `Incr_EnKF = 0`, donc `Residu_mm` coïncide avec le Cas 1.
+    - Pour les runs DA (`DA_nocdf`, `DA_nocdf_nowilt`), `Residu_mm` vaut `-85.21` et `-112.26 mm`, alors que le résidu brut sans incréments $P - ET - Q - \Delta S$ se trouve dans la colonne `Ecart_Residu_minus_Incr_mm` (`= Residu_mm - Incr_EnKF`, soit **`-6.57 mm`** pour `DA_nocdf` et **`+24.66 mm`** pour `DA_nocdf_nowilt`). *Note : `fig06(a)` recalcule explicitement $R = P - ET - Q - \Delta S$ pour 2017 afin d'être strictement homogène avec 2018.*
+12. `clean_differences_2017.csv` (`scripts/06_water_balance_2017_comparison.py:407`) : `Delta_Residu_mm = Residu_B - Residu_A` utilise le `Residu_mm` de 2017 (incluant donc `+ Incr_EnKF` pour les contrastes impliquant un run DA).
+13. `water_balance_2018_vs_2017.csv` (`scripts/06_water_balance_2017_comparison.py:447-448`) : **CONVENTIONS MIXTES ENTRE COLONNES** — `Residu_2017_mm` provient de `water_balance_2017_annual.csv` (inclut `+ Incr_EnKF` : `-85.21`, `-112.26 mm` pour DA), tandis que `Residu_2018_mm` provient de `water_balance_corrected_2018_annual.csv` (sans incréments : `+63.05`, `+94.61 mm` pour DA). Ne jamais soustraire directement ces deux colonnes pour les expériences DA.
+
+#### Cas 3 — Tables sans colonne de résidu du bilan d'eau (9 tables)
+14. `march2018_mechanism_budget_da_by_theta1.csv`, `march2018_mechanism_by_theta1_class.csv`, `march2018_mechanism_by_texture.csv` (`scripts/08_mechanism_budget_ensemble_march2018.py`, `scripts/09_mechanism_budget_assimilation_march2018.py`) : décompositions par opération (`w_*_mm` positifs = eau ajoutée à la colonne de sol).
+15. `A6_et_vs_gleam.csv`, `A6b_et_vs_wapor.csv`, `et_evaluation_corrected_2018.csv`, `et_direction_of_change_corrected_2018.csv` (`scripts/11_et_evaluation_gleam_wapor_2018.py`, `scripts/28_interannual_variability_2016_2020.py`, `scripts/29_interannual_increments_and_wapor_reconciliation.py`) : métriques d'évaluation ET uniquement (biais = `sim − obs`).
+16. `A4c_setsoilm_logic.csv` (`scripts/25_written_vs_applied_increments_budget.py`) : audit de branches du code Fortran `noahmp401_setsoilm.F90` (aucune colonne de bilan).
+17. `applied_vs_archived_increments_summary_v2.csv` (`scripts/16_highfreq_applied_vs_archived_increments.py`) : statistiques d'incréments EnKF (positif = eau ajoutée).

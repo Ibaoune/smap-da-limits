@@ -1,0 +1,71 @@
+pair,pair_description,reference,stratum_type,stratum,season,n_cells,mean_diff_mm,bias_x_mm,bias_y_mm,delta_abs_bias_mm,frac_closer_pct,direction
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),WaPOR_v3,Geographic,Domain,Annual,1410,-2.23,119.65,121.88,-2.23,85.6,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,-3.04,152.22,155.26,-3.04,87.93,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),WaPOR_v3,Texture,Texture_6_Loam,Annual,921,-1.75,112.53,114.28,-1.75,85.12,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,-3.13,99.28,102.41,-3.13,86.44,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,-3.13,85.35,88.48,-3.13,79.37,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),WaPOR_v3,Texture,Texture_12_Clay,Annual,124,-3.2,228.94,232.14,-3.2,96.77,Rapprochement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),WaPOR_v3,Geographic,Domain,Annual,1410,61.71,183.59,121.88,61.71,8.87,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,30.53,185.79,155.26,30.53,6.9,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),WaPOR_v3,Texture,Texture_6_Loam,Annual,921,54.79,169.07,114.28,54.79,8.79,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,63.28,165.7,102.41,63.28,5.93,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,73.48,161.96,88.48,73.48,15.87,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),WaPOR_v3,Texture,Texture_12_Clay,Annual,124,108.28,340.42,232.14,108.28,2.42,Éloignement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),WaPOR_v3,Geographic,Domain,Annual,1410,-72.51,47.14,119.65,-72.51,65.89,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,-45.03,107.19,152.22,-45.03,63.79,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),WaPOR_v3,Texture,Texture_6_Loam,Annual,921,-47.5,65.03,112.53,-47.5,64.06,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,-38.82,60.46,99.28,-38.82,61.02,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,-160.6,-75.25,85.35,-10.1,60.32,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),WaPOR_v3,Texture,Texture_12_Clay,Annual,124,-168.95,59.99,228.94,-168.95,93.55,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),WaPOR_v3,Geographic,Domain,Annual,1410,-120.95,62.64,183.59,-120.95,73.97,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,-65.79,120.01,185.79,-65.79,62.07,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),WaPOR_v3,Texture,Texture_6_Loam,Annual,921,-119.21,49.86,169.07,-119.21,75.14,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,-28.93,136.76,165.7,-28.93,65.25,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,-192.56,-30.6,161.96,-131.36,68.25,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),WaPOR_v3,Texture,Texture_12_Clay,Annual,124,-138.14,202.29,340.42,-138.14,87.9,Rapprochement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),WaPOR_v3,Geographic,Domain,Annual,1410,-21.23,41.41,62.64,-21.23,56.24,Rapprochement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,-10.08,109.93,120.01,-10.08,60.34,Rapprochement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),WaPOR_v3,Texture,Texture_6_Loam,Annual,921,-7.67,42.18,49.86,-7.67,55.7,Rapprochement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,-9.19,127.57,136.76,-9.19,83.05,Rapprochement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,-50.83,-81.43,-30.6,50.83,24.34,Éloignement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),WaPOR_v3,Texture,Texture_12_Clay,Annual,124,-93.46,108.83,202.29,-93.46,81.45,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),GLEAM_v4.3a,Geographic,Domain,Annual,3965,-1.2,44.69,45.89,-1.2,65.2,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,-0.2,57.04,57.24,-0.2,83.46,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,-1.41,-0.44,0.96,-0.52,53.3,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,0.3,-40.34,-40.64,-0.3,46.67,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,-1.01,35.62,36.63,-1.01,61.75,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,-1.79,43.28,45.07,-1.79,81.25,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,-2.24,75.88,78.12,-2.24,74.12,Rapprochement
+ENS_corr - OL_DAIC,ENS_corr vs OL_DAIC (Effet residuel ensemble corrige),GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,-3.02,218.3,221.32,-3.02,97.28,Rapprochement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),GLEAM_v4.3a,Geographic,Domain,Annual,3965,67.07,112.96,45.89,67.07,22.62,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,23.97,81.21,57.24,23.97,0.0,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,54.96,55.92,0.96,54.96,29.12,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,54.47,13.83,-40.64,-26.81,73.33,Rapprochement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,65.43,102.06,36.63,65.43,24.51,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,68.95,114.02,45.07,68.95,21.59,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,86.3,164.42,78.12,86.3,18.53,Éloignement
+ENS_OPL - OL_DAIC,ENS_OPL vs OL_DAIC (Effet ensemble production),GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,112.65,333.97,221.32,112.65,1.36,Éloignement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),GLEAM_v4.3a,Geographic,Domain,Annual,3965,-65.47,-20.78,44.69,-23.9,47.84,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,13.33,70.36,57.04,13.33,13.53,Éloignement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,-51.69,-52.13,-0.44,51.69,23.63,Éloignement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,-191.28,-231.63,-40.34,191.28,0.0,Éloignement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,-58.23,-22.61,35.62,-13.01,49.78,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,-31.14,12.14,43.28,-31.14,43.18,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,-143.53,-67.65,75.88,-8.23,46.65,Rapprochement
+DA_corr - ENS_corr,DA_corr vs ENS_corr (Effet observations systeme corrige),GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,-163.59,54.71,218.3,-163.59,82.31,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),GLEAM_v4.3a,Geographic,Domain,Annual,3965,-111.21,1.75,112.96,-111.21,61.31,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,-5.84,75.36,81.21,-5.84,74.44,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,-88.5,-32.58,55.92,-23.34,41.21,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,-197.17,-183.34,13.83,169.51,0.0,Éloignement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,-111.33,-9.27,102.06,-92.79,60.72,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,-38.54,75.48,114.02,-38.54,55.11,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,-191.78,-27.36,164.42,-137.06,65.18,Rapprochement
+DA_nocdf - ENS_OPL,DA_nocdf vs ENS_OPL (Effet observations systeme production),GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,-138.9,195.07,333.97,-138.9,91.84,Rapprochement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),GLEAM_v4.3a,Geographic,Domain,Annual,3965,-31.2,-29.45,1.75,27.7,44.24,Éloignement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,-10.8,64.56,75.36,-10.8,94.74,Rapprochement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,-16.48,-49.06,-32.58,16.48,29.67,Éloignement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,-78.52,-261.86,-183.34,78.52,0.0,Éloignement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,-27.38,-36.65,-9.27,27.38,42.15,Éloignement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,-7.6,67.89,75.48,-7.6,64.2,Rapprochement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,-62.08,-89.44,-27.36,62.08,26.2,Éloignement
+DA_nocdf_nowilt - DA_nocdf,DA_nocdf_nowilt vs DA_nocdf (Effet filtre fletrissement),GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,-103.63,91.44,195.07,-103.63,78.23,Rapprochement

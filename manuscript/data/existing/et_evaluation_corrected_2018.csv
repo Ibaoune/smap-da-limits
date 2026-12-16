@@ -1,0 +1,129 @@
+experiment,period,reference,stratum_type,stratum,season,n_cells,et_obs_mean_mm,et_sim_mean_mm,bias_mm,rel_bias_pct,rmsd_mm,ubrmsd_mm,r_spatial
+OPL,2018,WaPOR_v3,Geographic,Domain,Annual,1410,353.42,483.61,130.18,36.84,180.91,125.62,0.6753
+OPL,2018,WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,344.29,503.02,158.72,46.1,214.17,143.8,0.5143
+OPL,2018,WaPOR_v3,Texture,Texture_6_Loam,Annual,921,299.75,422.08,122.33,40.81,167.84,114.92,0.6878
+OPL,2018,WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,440.83,540.52,99.68,22.61,123.03,72.11,0.5367
+OPL,2018,WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,483.93,592.02,108.09,22.34,192.86,159.73,0.0799
+OPL,2018,WaPOR_v3,Texture,Texture_12_Clay,Annual,124,474.2,712.1,237.9,50.17,265.25,117.3,0.159
+OL_DAIC,2018,WaPOR_v3,Geographic,Domain,Annual,1410,353.42,475.3,121.88,34.49,173.33,123.24,0.6955
+OL_DAIC,2018,WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,344.29,499.56,155.26,45.1,210.49,142.13,0.5164
+OL_DAIC,2018,WaPOR_v3,Texture,Texture_6_Loam,Annual,921,299.75,414.04,114.28,38.13,158.99,110.53,0.7192
+OL_DAIC,2018,WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,440.83,543.24,102.41,23.23,125.0,71.67,0.5572
+OL_DAIC,2018,WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,483.93,572.41,88.48,18.28,185.37,162.89,0.0949
+OL_DAIC,2018,WaPOR_v3,Texture,Texture_12_Clay,Annual,124,474.2,706.35,232.14,48.95,256.75,109.68,0.2256
+ENS_OPL,2018,WaPOR_v3,Geographic,Domain,Annual,1410,353.42,537.01,183.59,51.95,224.79,129.72,0.6646
+ENS_OPL,2018,WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,344.29,530.09,185.79,53.96,238.41,149.4,0.5282
+ENS_OPL,2018,WaPOR_v3,Texture,Texture_6_Loam,Annual,921,299.75,468.82,169.07,56.4,204.26,114.62,0.6871
+ENS_OPL,2018,WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,440.83,606.53,165.7,37.59,181.41,73.84,0.516
+ENS_OPL,2018,WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,483.93,645.89,161.96,33.47,225.39,156.75,0.0979
+ENS_OPL,2018,WaPOR_v3,Texture,Texture_12_Clay,Annual,124,474.2,814.62,340.42,71.79,359.68,116.11,0.1619
+ENS_corr,2018,WaPOR_v3,Geographic,Domain,Annual,1410,353.42,473.07,119.65,33.85,171.46,122.81,0.6961
+ENS_corr,2018,WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,344.29,496.51,152.22,44.21,207.71,141.33,0.517
+ENS_corr,2018,WaPOR_v3,Texture,Texture_6_Loam,Annual,921,299.75,412.29,112.53,37.54,157.54,110.25,0.7201
+ENS_corr,2018,WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,440.83,540.11,99.28,22.52,122.3,71.42,0.558
+ENS_corr,2018,WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,483.93,569.28,85.35,17.64,183.11,162.0,0.0983
+ENS_corr,2018,WaPOR_v3,Texture,Texture_12_Clay,Annual,124,474.2,703.14,228.94,48.28,253.86,109.68,0.2237
+DA_nocdf,2018,WaPOR_v3,Geographic,Domain,Annual,1410,353.42,416.06,62.64,17.72,160.66,147.94,0.668
+DA_nocdf,2018,WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,344.29,464.3,120.01,34.86,199.22,159.02,0.456
+DA_nocdf,2018,WaPOR_v3,Texture,Texture_6_Loam,Annual,921,299.75,349.61,49.86,16.63,133.78,124.15,0.7315
+DA_nocdf,2018,WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,440.83,577.6,136.76,31.02,168.0,97.56,0.4895
+DA_nocdf,2018,WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,483.93,453.33,-30.6,-6.32,191.26,188.8,-0.0092
+DA_nocdf,2018,WaPOR_v3,Texture,Texture_12_Clay,Annual,124,474.2,676.49,202.29,42.66,243.66,135.84,0.0885
+DA_cdf,2018,WaPOR_v3,Geographic,Domain,Annual,1410,353.42,480.78,127.36,36.04,185.1,134.32,0.6422
+DA_cdf,2018,WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,344.29,505.55,161.26,46.84,216.09,143.84,0.5169
+DA_cdf,2018,WaPOR_v3,Texture,Texture_6_Loam,Annual,921,299.75,413.29,113.54,37.88,166.52,121.81,0.6442
+DA_cdf,2018,WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,440.83,540.08,99.25,22.51,124.83,75.71,0.4719
+DA_cdf,2018,WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,483.93,588.74,104.81,21.66,191.58,160.37,0.0419
+DA_cdf,2018,WaPOR_v3,Texture,Texture_12_Clay,Annual,124,474.2,749.48,275.28,58.05,301.71,123.48,0.1117
+DA_nocdf_nowilt,2018,WaPOR_v3,Geographic,Domain,Annual,1410,353.42,394.83,41.41,11.72,162.65,157.29,0.6168
+DA_nocdf_nowilt,2018,WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,344.29,454.22,109.93,31.93,196.91,163.37,0.4352
+DA_nocdf_nowilt,2018,WaPOR_v3,Texture,Texture_6_Loam,Annual,921,299.75,341.94,42.18,14.07,134.97,128.2,0.7202
+DA_nocdf_nowilt,2018,WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,440.83,568.4,127.57,28.94,163.72,102.61,0.4778
+DA_nocdf_nowilt,2018,WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,483.93,402.5,-81.43,-16.83,227.34,212.26,-0.0503
+DA_nocdf_nowilt,2018,WaPOR_v3,Texture,Texture_12_Clay,Annual,124,474.2,583.03,108.83,22.95,207.64,176.83,0.0294
+DA_corr,2018,WaPOR_v3,Geographic,Domain,Annual,1410,353.42,400.56,47.14,13.34,150.37,142.79,0.6363
+DA_corr,2018,WaPOR_v3,Texture,Texture_3_Sandy Loam,Annual,58,344.29,451.48,107.19,31.13,178.17,142.32,0.4763
+DA_corr,2018,WaPOR_v3,Texture,Texture_6_Loam,Annual,921,299.75,364.79,65.03,21.7,138.56,122.35,0.7384
+DA_corr,2018,WaPOR_v3,Texture,Texture_7_Sandy Clay Loam,Annual,118,440.83,501.29,60.46,13.71,113.76,96.37,0.5681
+DA_corr,2018,WaPOR_v3,Texture,Texture_9_Clay Loam,Annual,189,483.93,408.68,-75.25,-15.55,201.97,187.43,-0.0651
+DA_corr,2018,WaPOR_v3,Texture,Texture_12_Clay,Annual,124,474.2,534.2,59.99,12.65,158.61,146.83,0.1221
+OPL,2018,GLEAM_v4.3a,Geographic,Domain,Annual,3965,268.75,328.03,59.28,22.06,123.51,108.36,0.7921
+OPL,2018,GLEAM_v4.3a,Geographic,Domain,MAM,3965,97.04,126.93,29.89,30.8,60.96,53.13,0.8405
+OPL,2018,GLEAM_v4.3a,Geographic,Domain,JJA,3965,51.55,63.03,11.48,22.27,34.56,32.6,0.7476
+OPL,2018,GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,3.17,60.07,56.9,1794.74,59.66,17.94,0.2501
+OPL,2018,GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,328.07,335.37,7.3,2.23,132.86,132.65,0.5936
+OPL,2018,GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,390.63,411.44,20.81,5.33,28.47,19.43,0.7582
+OPL,2018,GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,244.66,294.87,50.21,20.52,110.05,97.92,0.7983
+OPL,2018,GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,399.57,441.71,42.14,10.55,100.38,91.11,0.9104
+OPL,2018,GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,416.69,525.78,109.1,26.18,165.71,124.73,0.2094
+OPL,2018,GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,443.16,672.18,229.02,51.68,262.14,127.54,0.1755
+OL_DAIC,2018,GLEAM_v4.3a,Geographic,Domain,Annual,3965,268.75,314.64,45.89,17.07,118.65,109.42,0.7905
+OL_DAIC,2018,GLEAM_v4.3a,Geographic,Domain,MAM,3965,97.04,121.6,24.56,25.31,59.11,53.76,0.8284
+OL_DAIC,2018,GLEAM_v4.3a,Geographic,Domain,JJA,3965,51.55,61.5,9.95,19.29,34.35,32.88,0.7424
+OL_DAIC,2018,GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,3.17,60.41,57.24,1805.37,59.77,17.22,0.2594
+OL_DAIC,2018,GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,328.07,329.03,0.96,0.29,132.67,132.67,0.599
+OL_DAIC,2018,GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,390.63,349.99,-40.64,-10.4,43.4,15.23,0.8437
+OL_DAIC,2018,GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,244.66,281.29,36.63,14.97,104.05,97.39,0.801
+OL_DAIC,2018,GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,399.57,444.64,45.07,11.28,102.1,91.62,0.9123
+OL_DAIC,2018,GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,416.69,494.81,78.12,18.75,163.34,143.45,0.1574
+OL_DAIC,2018,GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,443.16,664.48,221.32,49.94,253.62,123.85,0.2394
+ENS_OPL,2018,GLEAM_v4.3a,Geographic,Domain,Annual,3965,268.75,381.71,112.96,42.03,160.32,113.77,0.7736
+ENS_OPL,2018,GLEAM_v4.3a,Geographic,Domain,MAM,3965,97.04,140.8,43.76,45.09,67.23,51.04,0.8375
+ENS_OPL,2018,GLEAM_v4.3a,Geographic,Domain,JJA,3965,51.55,79.02,27.47,53.29,44.5,35.01,0.7091
+ENS_OPL,2018,GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,3.17,84.38,81.21,2561.38,84.15,22.04,0.2796
+ENS_OPL,2018,GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,328.07,383.99,55.92,17.05,143.49,132.15,0.5541
+ENS_OPL,2018,GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,390.63,404.46,13.83,3.54,31.31,28.09,0.5337
+ENS_OPL,2018,GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,244.66,346.72,102.06,41.72,143.1,100.3,0.7876
+ENS_OPL,2018,GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,399.57,513.59,114.02,28.54,142.05,84.72,0.9075
+ENS_OPL,2018,GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,416.69,581.11,164.42,39.46,208.53,128.27,0.1599
+ENS_OPL,2018,GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,443.16,777.13,333.97,75.36,356.08,123.51,0.1801
+ENS_corr,2018,GLEAM_v4.3a,Geographic,Domain,Annual,3965,268.75,313.44,44.69,16.63,117.79,108.98,0.7908
+ENS_corr,2018,GLEAM_v4.3a,Geographic,Domain,MAM,3965,97.04,120.61,23.57,24.29,58.06,53.06,0.8289
+ENS_corr,2018,GLEAM_v4.3a,Geographic,Domain,JJA,3965,51.55,61.42,9.87,19.14,34.29,32.84,0.7433
+ENS_corr,2018,GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,3.17,60.21,57.04,1799.0,59.55,17.13,0.2599
+ENS_corr,2018,GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,328.07,327.63,-0.44,-0.13,132.03,132.03,0.5979
+ENS_corr,2018,GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,390.63,350.28,-40.34,-10.33,42.94,14.69,0.8551
+ENS_corr,2018,GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,244.66,280.28,35.62,14.56,103.66,97.35,0.8011
+ENS_corr,2018,GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,399.57,442.86,43.28,10.83,99.61,89.71,0.9115
+ENS_corr,2018,GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,416.69,492.57,75.88,18.21,161.14,142.16,0.1584
+ENS_corr,2018,GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,443.16,661.46,218.3,49.26,250.73,123.32,0.2404
+DA_nocdf,2018,GLEAM_v4.3a,Geographic,Domain,Annual,3965,268.75,270.51,1.75,0.65,129.97,129.96,0.7104
+DA_nocdf,2018,GLEAM_v4.3a,Geographic,Domain,MAM,3965,97.04,97.82,0.78,0.8,57.32,57.32,0.7445
+DA_nocdf,2018,GLEAM_v4.3a,Geographic,Domain,JJA,3965,51.55,62.6,11.05,21.44,36.7,34.99,0.7011
+DA_nocdf,2018,GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,3.17,78.53,75.36,2377.11,77.22,16.81,0.2906
+DA_nocdf,2018,GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,328.07,295.49,-32.58,-9.93,149.23,145.63,0.582
+DA_nocdf,2018,GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,390.63,207.29,-183.34,-46.93,185.96,31.12,0.4427
+DA_nocdf,2018,GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,244.66,235.39,-9.27,-3.79,119.54,119.18,0.697
+DA_nocdf,2018,GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,399.57,475.06,75.48,18.89,137.42,114.83,0.878
+DA_nocdf,2018,GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,416.69,389.32,-27.36,-6.57,156.65,154.24,0.0941
+DA_nocdf,2018,GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,443.16,638.23,195.07,44.02,229.6,121.1,0.4516
+DA_cdf,2018,GLEAM_v4.3a,Geographic,Domain,Annual,3965,268.75,341.81,73.06,27.18,135.27,113.84,0.7581
+DA_cdf,2018,GLEAM_v4.3a,Geographic,Domain,MAM,3965,97.04,129.57,32.53,33.52,58.31,48.4,0.8395
+DA_cdf,2018,GLEAM_v4.3a,Geographic,Domain,JJA,3965,51.55,68.69,17.14,33.25,37.71,33.59,0.7299
+DA_cdf,2018,GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,3.17,85.95,82.78,2610.96,85.11,19.78,0.2689
+DA_cdf,2018,GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,328.07,351.98,23.91,7.29,131.69,129.51,0.5879
+DA_cdf,2018,GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,390.63,346.68,-43.95,-11.25,56.82,36.02,0.1281
+DA_cdf,2018,GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,244.66,307.78,63.12,25.8,122.78,105.32,0.7647
+DA_cdf,2018,GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,399.57,459.94,60.37,15.11,96.87,75.76,0.8802
+DA_cdf,2018,GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,416.69,530.69,114.0,27.36,166.58,121.45,0.1565
+DA_cdf,2018,GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,443.16,711.03,267.87,60.44,295.51,124.8,0.2529
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Geographic,Domain,Annual,3965,268.75,239.3,-29.45,-10.96,132.81,129.5,0.727
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Geographic,Domain,MAM,3965,97.04,87.77,-9.27,-9.55,60.4,59.68,0.7463
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Geographic,Domain,JJA,3965,51.55,53.6,2.05,3.97,37.63,37.57,0.6448
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,3.17,67.73,64.56,2036.31,65.93,13.35,0.3274
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,328.07,279.01,-49.06,-14.95,159.47,151.74,0.5846
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,390.63,128.76,-261.86,-67.04,263.98,33.39,0.168
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,244.66,208.01,-36.65,-14.98,118.45,112.64,0.7473
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,399.57,467.46,67.89,16.99,135.54,117.32,0.8664
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,416.69,327.24,-89.44,-21.47,202.92,182.14,0.0799
+DA_nocdf_nowilt,2018,GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,443.16,534.6,91.44,20.63,193.14,170.13,0.4534
+DA_corr,2018,GLEAM_v4.3a,Geographic,Domain,Annual,3965,268.75,247.97,-20.78,-7.73,117.99,116.14,0.7627
+DA_corr,2018,GLEAM_v4.3a,Geographic,Domain,MAM,3965,97.04,92.06,-4.98,-5.13,51.53,51.29,0.7873
+DA_corr,2018,GLEAM_v4.3a,Geographic,Domain,JJA,3965,51.55,47.75,-3.8,-7.37,37.5,37.31,0.6569
+DA_corr,2018,GLEAM_v4.3a,Texture,Texture_1_Sand,Annual,133,3.17,73.53,70.36,2219.37,71.89,14.73,0.1946
+DA_corr,2018,GLEAM_v4.3a,Texture,Texture_3_Sandy Loam,Annual,182,328.07,275.94,-52.13,-15.89,145.93,136.3,0.6087
+DA_corr,2018,GLEAM_v4.3a,Texture,Texture_4_Silt Loam,Annual,15,390.63,159.0,-231.63,-59.3,233.69,30.97,0.1436
+DA_corr,2018,GLEAM_v4.3a,Texture,Texture_6_Loam,Annual,2999,244.66,222.05,-22.61,-9.24,111.85,109.54,0.7613
+DA_corr,2018,GLEAM_v4.3a,Texture,Texture_7_Sandy Clay Loam,Annual,176,399.57,411.71,12.14,3.04,106.94,106.25,0.855
+DA_corr,2018,GLEAM_v4.3a,Texture,Texture_9_Clay Loam,Annual,313,416.69,349.04,-67.65,-16.23,154.99,139.45,0.1281
+DA_corr,2018,GLEAM_v4.3a,Texture,Texture_12_Clay,Annual,147,443.16,497.87,54.71,12.35,137.14,125.75,0.4819
