@@ -67,3 +67,12 @@ Combines two structured sections:
 
 ### 8. `tables_3_4_verification.csv` (Validation Criterion)
 Line-by-line verification table mapping every audited attribute of V4 Tables 3 and 4 to `confirmé`, `corrigé`, or `non vérifiable` with exact source citations.
+
+### 9. `perturbation_lag_2018_audit.csv` (Complement — Point 1)
+Jun–Dec 2018 lag forensics for `ENS_OPL_2018` and `DA_nocdf_nowilt_2018` vs `DA_nocdf`: `rseed`/`ntrmdt` exact match percentages and Pearson correlations before and after advancing the lagged sequence by `+1` draw (`1 hr` forcing, `3 hr` state) via the validated GMAO replay driver.
+
+### 10. `forcing_frequency_validation.csv` (Complement — Point 2)
+Validation of actual LIS forcing perturbation frequency (`one_in_four` `:00` steps vs `all_steps`) on the 35 validated cells (March & July 2018) using exact LISF `5×5` IDW `conserv_interp` IMERG and MERRA-2 `SWdown` (`[0, 1600]` W m⁻²) against archived daily `TotalPrecip_tavg` and `SWdown_f_tavg`, plus effective daily inter-member CV (`rain_daily_cv_wet01`, `rain_daily_cv_wet10`, `sw_daily_cv`).
+
+### 11. `ens_2016_2020_monthly_schedule.csv` (Complement — Point 3)
+Complete 60-month schedule (`2016-01` to `2020-12`) listing start/end datetimes and surface/perturbation restart files read by `DA_nocdf` and `DA_cdf`, plus target monthly `LIS_DAPERT` timestamps for verifying future `ENS 2016–2020` segments.

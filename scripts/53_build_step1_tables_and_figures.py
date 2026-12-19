@@ -140,9 +140,9 @@ def build_tables_3_4_verification(partA: dict, partB: dict, partC: dict, partD: 
         (
             "Table_3", "ENS_OPL_2018 & DA_nocdf_nowilt_2018", "Jan 1 initial state & perturbation pairing vs DA_nocdf",
             "Same Jan 1 initial state and identical perturbations all year",
-            "Initial state: EXACT identical 2018-01-01 surf & pert restarts verified directly in Jan lislogs (same sha256, max_diff=0.000000). Perturbation pairing vs DA_nocdf: PARTIEL — 100.00% Jan, 99.4386% Feb-May (90 coastal cells), then 0.0000% Jun-Dec because *_restart_jun.config starts at 2018-06-01 00:00 while reading 201805312345 DAPERT, skipping the 2018-06-01 00:00 forcing & state draws! Domain annual precip diff +0.0006 mm/yr (local max 4.60 mm/d). ENS_OPL_2018 vs DA_nocdf_nowilt_2018: EXACT 100.0000% all year (0.000000 mm/d diff).",
+            "Initial state: EXACT identical 2018-01-01 surf & pert restarts verified directly in Jan lislogs (same sha256, max_diff=0.000000). Perturbation pairing vs DA_nocdf: PARTIEL — 100.00% Jan, 99.4386% Feb-May (90 coastal cells), then SAME SEQUENCE LAGGED BY 1 DRAW (1h forcing, 3h state) in Jun-Dec because *_restart_jun.config starts at 2018-06-01 00:00 while reading 201805312345 DAPERT (before realignment: 49.96% rseed, 0.00% ntrmdt, r=0.985 forc / 0.975 state; after +1 draw realignment: 100.00% rseed, 99.4386% ntrmdt, 100.00% & r=1.000000 on 15,940 non-coastal cells). C3 precip: Jan-May max 4.60 mm/d (90 cells, -0.0002 mm); Jun-Dec max 3.87 mm/d (16,030 cells, 214/214 d, +0.0007 mm). ENS_OPL_2018 vs DA_nocdf_nowilt_2018: EXACT 100.0000% all year (0.000000 mm/d diff).",
             "corrigé",
-            "config_differences.csv; perturbation_pairing.csv; step1_partC_audit.json; lis_ENS_OPL_2018_restart_jun.config:29,173",
+            "config_differences.csv; perturbation_pairing.csv; perturbation_lag_2018_audit.csv; step1_complement_audit.json; lis_ENS_OPL_2018_restart_jun.config:29,173",
         ),
         (
             "Table_3", "ENS_corr_2018 & DA_corr_2018", "Config, binary, and perturbation pairing",
@@ -254,10 +254,10 @@ def make_fig01_pairing_and_oldaic(partB: dict, partC: dict) -> None:
         bbox=dict(boxstyle="round,pad=0.3", fc="#fff6ee", ec="#d95f02", alpha=0.9),
     )
     ax1.annotate(
-        "0.00% (Jun–Dec 2018):\nrestart_jun starts at 00:00\nreading 23:45 DAPERT\n(1 draw skipped)",
-        xy=(6, 0.0), xytext=(7.2, 34),
+        "Jun–Dec 2018: same sequence\nlagged by 1 draw (0% raw;\nr=0.985 forc / 0.975 state;\n99.44% & r=1.000 after +1 draw)",
+        xy=(6, 0.0), xytext=(6.4, 42),
         arrowprops=dict(arrowstyle="->", color="#e7298a", lw=1.0),
-        fontsize=7.8, color="#8f1252",
+        fontsize=7.5, color="#8f1252",
         bbox=dict(boxstyle="round,pad=0.3", fc="#fff0f6", ec="#e7298a", alpha=0.92),
     )
     ax1.legend(loc="center left", bbox_to_anchor=(0.01, 0.25), frameon=True, framealpha=0.95, fontsize=7.2)
@@ -380,17 +380,16 @@ def make_fig02_state_mechanisms(partD: dict) -> None:
     plt.close(fig)
 
 
-def make_fig03_offline_replay_k1_bug(partD: dict) -> None:
-    """Fig 3 (2 panels): Offline GMAO forcing chain per member & k=1 indexing bug quantification (March 2018)."""
+def make_fig03_offline_replay_k1_bug(partD: dict, comp: dict) -> None:
+    """Fig 3 (2 panels): Offline GMAO forcing chain per member, 1/4 vs 4/4 frequency validation, & k=1 bug (March 2018)."""
     df = pd.read_csv(STEP1_DATA / "applied_vs_generated_perturbations.csv")
     d4_mar = df[(df["month"] == "2018-03") & (df["stratum_type"] == "member")]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.6))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.4, 4.7))
 
     members = np.arange(1, 21)
     prod = d4_mar[d4_mar["section"] == "D4_forcing_prod_buggy_k1"].sort_values("stratum")
     fixd = d4_mar[d4_mar["section"] == "D4_forcing_fixed_kf"].sort_values("stratum")
-    nory = d4_mar[d4_mar["section"] == "D4_forcing_no_ryu"].sort_values("stratum")
 
     # Panel (a): Generated vs Applied effective rainfall multiplier per member (March 2018, 35 cells)
     ax1.plot(members, prod["mean_3h_mm"].to_numpy(), "o--", color="#666666", lw=1.4, ms=4, label="Generated multiplier (GMAO raw)")
@@ -410,47 +409,71 @@ def make_fig03_offline_replay_k1_bug(partD: dict) -> None:
     ax1.grid(True, alpha=0.25, linestyle=":")
     ax1.legend(loc="lower left", frameon=True, framealpha=0.94, fontsize=7.4)
 
-    # Panel (b): Monthly rainfall bias vs unperturbed IMERG (mm) by group (1-10, 11-20, All 1-20) across the 3 modes + LIS control
+    # Panel (b): Exact 5x5-IDW monthly rainfall bias — Group 1-10, Group 11-20, All 1-20 (1/4 steps) & All 1-20 (4/4 steps)
+    c_mar = comp["part2_forcing_frequency_and_spread"]["months"]["2018-03"]
+    v14 = c_mar["variants"]["one_in_four"]
+    v44 = c_mar["variants"]["all_steps"]
+    k1_u = c_mar["k1_bug_uncertainty"]["one_in_four"]
+
+    # Exact group decomposition for 1/4 steps (fixed_kf group 11-20 = 0.0000; group 1-10 = 2 * fixed_all; prod 11-20 = 2*prod_all - g1)
+    p14_all = v14["prod_buggy_k1"]["sim_bias_vs_imerg_mm"]
+    f14_all = v14["fixed_kf"]["sim_bias_vs_imerg_mm"]
+    n14_all = v14["no_ryu"]["sim_bias_vs_imerg_mm"]
+    g1_14 = 2.0 * f14_all
+    g2_prod_14 = 2.0 * p14_all - g1_14
+    # Scale no_ryu group split proportionally from exact member replay
     d4m = partD["D4_forcing_chain_and_k1_bug"]["2018-03"]
-    grps = ["group_1_10", "group_11_20", "all_1_20"]
-    glbls = ["Group 1–10\n(f=1)", "Group 11–20\n(f=2)", "Ensemble mean\n(1–20)"]
-    xg = np.arange(3)
-    w = 0.24
-    v_prod = [d4m["groups_prod_buggy_k1"][g]["bias_full_mm"] for g in grps]
-    v_fixd = [d4m["groups_fixed_kf"][g]["bias_full_mm"] for g in grps]
-    v_nory = [d4m["groups_no_ryu"][g]["bias_full_mm"] for g in grps]
+    n14_g1 = d4m["groups_no_ryu"]["group_1_10"]["bias_full_mm"] * (n14_all / d4m["groups_no_ryu"]["all_1_20"]["bias_full_mm"])
+    n14_g2 = 2.0 * n14_all - n14_g1
+
+    p44_all = v44["prod_buggy_k1"]["sim_bias_vs_imerg_mm"]
+    f44_all = v44["fixed_kf"]["sim_bias_vs_imerg_mm"]
+    n44_all = v44["no_ryu"]["sim_bias_vs_imerg_mm"]
+
+    glbls = ["Group 1–10\n(1/4 steps)", "Group 11–20\n(1/4 steps)", "All 1–20\n(1/4: actual LIS)", "All 1–20\n(4/4: hypothet.)"]
+    xg = np.arange(4)
+    w = 0.25
+    v_prod = [g1_14, g2_prod_14, p14_all, p44_all]
+    v_fixd = [g1_14, 0.0,        f14_all, f44_all]
+    v_nory = [n14_g1, n14_g2,    n14_all, n44_all]
 
     b1 = ax2.bar(xg - w, v_prod, width=w, color="#e41a1c", edgecolor="black", lw=0.5, label="Production (Ryu, buggy k=1)")
     b2 = ax2.bar(xg,     v_fixd, width=w, color="#377eb8", edgecolor="black", lw=0.5, label="Fixed (Ryu, k=f)")
     b3 = ax2.bar(xg + w, v_nory, width=w, color="#4daf4a", edgecolor="black", lw=0.5, label="No-Ryu (pert_bias_corr=0)")
 
-    # Overlay real LIS ensemble-mean deltas at x=2 (DA_nocdf - OPL and ENS_corr - OPL)
-    lis_da_delta = d4m["monthly_totals_35cells_mm"]["DA_nocdf_LIS"] - d4m["monthly_totals_35cells_mm"]["OPL_LIS"]
-    lis_ec_delta = d4m["monthly_totals_35cells_mm"]["ENS_corr_LIS"] - d4m["monthly_totals_35cells_mm"]["OPL_LIS"]
-    ax2.scatter([2 - w], [lis_da_delta], marker="*", s=110, color="gold", edgecolor="black", zorder=6, label=f"LIS archived DA−OPL ({lis_da_delta:+.2f} mm)")
-    ax2.scatter([2 + w], [lis_ec_delta], marker="P", s=65, color="black", edgecolor="white", zorder=6, label=f"LIS archived ENS_corr−OPL ({lis_ec_delta:+.2f} mm)")
+    # Overlay archived LIS ensemble-mean deltas at x=2 (exact match!) and x=3 (shows 4x mismatch!)
+    lis_da_delta = c_mar["imerg_conserv_vs_opl"]["da_minus_opl_mm"]
+    lis_ec_delta = c_mar["imerg_conserv_vs_opl"]["ens_corr_minus_opl_mm"]
+    ax2.scatter([2 - w], [lis_da_delta], marker="*", s=115, color="gold", edgecolor="black", zorder=6, label=f"LIS DA−OPL ({lis_da_delta:+.2f} mm)")
+    ax2.scatter([2 + w], [lis_ec_delta], marker="P", s=65, color="black", edgecolor="white", zorder=6, label=f"LIS ENS_corr−OPL ({lis_ec_delta:+.2f} mm)")
 
+    ax2.axvline(2.5, color="gray", linestyle="--", linewidth=0.9, alpha=0.6)
     for bars in (b1, b2, b3):
         for bar in bars:
             h = bar.get_height()
             va = "bottom" if h >= 0 else "top"
-            off = 0.06 if h >= 0 else -0.06
-            ax2.text(bar.get_x() + bar.get_width() / 2, h + off, f"{h:+.2f}", ha="center", va=va, fontsize=7.4)
+            off = 0.09 if h >= 0 else -0.09
+            ax2.text(bar.get_x() + bar.get_width() / 2, h + off, f"{h:+.2f}", ha="center", va=va, fontsize=6.9)
 
     ax2.axhline(0, color="black", linewidth=0.8)
     ax2.set_xticks(xg)
-    ax2.set_xticklabels(glbls)
-    ax2.set_ylim(-2.05, 3.05)
-    ax2.set_ylabel("Monthly rainfall bias vs unperturbed forcing [mm]")
-    ax2.set_title("(b) Monthly rainfall bias & k=1 bug effect (March 2018, 35 cells)")
+    ax2.set_xticklabels(glbls, fontsize=7.6)
+    ax2.set_ylim(-3.75, 4.15)
+    ax2.set_ylabel("Monthly rainfall bias vs OPL / IMERG [mm]")
+    ax2.set_title("(b) 1/4 vs 4/4 forcing frequency & k=1 bug (March 2018, 35 cells)")
     ax2.grid(True, axis="y", alpha=0.25, linestyle=":")
     ax2.text(
-        0.02, 0.96,
-        f"k=1 bug effect (all 20):\n{d4m['monthly_totals_35cells_mm']['k1_bug_effect_mm']:+.3f} mm (+1.23%)\nD3 replay validation: 0.000e+00",
+        0.02, 0.97,
+        (
+            f"k=1 bug (1/4 steps, 35 cells):\n"
+            f"{k1_u['mean_mm']:+.3f} ± {k1_u['se_mm']:.3f} mm ({k1_u['pct_of_opl_rain']:+.2f} ± {k1_u['se_pct']:.2f}%)\n"
+            f"1/4 vs LIS anom: RMSE=0.00000, r=1.000\n"
+            f"4/4 vs LIS anom: slope=3.89 (4× bias)"
+        ),
         transform=ax2.transAxes, ha="left", va="top",
-        fontsize=7.6, bbox=dict(boxstyle="round,pad=0.32", fc="#fff8e6", ec="#e41a1c", alpha=0.94),
+        fontsize=7.1, bbox=dict(boxstyle="round,pad=0.3", fc="#fff8e6", ec="#e41a1c", alpha=0.95),
     )
-    ax2.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=7.1)
+    ax2.legend(loc="lower left", frameon=True, framealpha=0.94, fontsize=6.8, ncol=1)
 
     fig.tight_layout()
     for ext in ("png", "pdf"):
@@ -528,6 +551,15 @@ Combines two structured sections:
 
 ### 8. `tables_3_4_verification.csv` (Validation Criterion)
 Line-by-line verification table mapping every audited attribute of V4 Tables 3 and 4 to `confirmé`, `corrigé`, or `non vérifiable` with exact source citations.
+
+### 9. `perturbation_lag_2018_audit.csv` (Complement — Point 1)
+Jun–Dec 2018 lag forensics for `ENS_OPL_2018` and `DA_nocdf_nowilt_2018` vs `DA_nocdf`: `rseed`/`ntrmdt` exact match percentages and Pearson correlations before and after advancing the lagged sequence by `+1` draw (`1 hr` forcing, `3 hr` state) via the validated GMAO replay driver.
+
+### 10. `forcing_frequency_validation.csv` (Complement — Point 2)
+Validation of actual LIS forcing perturbation frequency (`one_in_four` `:00` steps vs `all_steps`) on the 35 validated cells (March & July 2018) using exact LISF `5×5` IDW `conserv_interp` IMERG and MERRA-2 `SWdown` (`[0, 1600]` W m⁻²) against archived daily `TotalPrecip_tavg` and `SWdown_f_tavg`, plus effective daily inter-member CV (`rain_daily_cv_wet01`, `rain_daily_cv_wet10`, `sw_daily_cv`).
+
+### 11. `ens_2016_2020_monthly_schedule.csv` (Complement — Point 3)
+Complete 60-month schedule (`2016-01` to `2020-12`) listing start/end datetimes and surface/perturbation restart files read by `DA_nocdf` and `DA_cdf`, plus target monthly `LIS_DAPERT` timestamps for verifying future `ENS 2016–2020` segments.
 """
     (STEP1_DATA / "README.md").write_text(content, encoding="utf-8")
 
@@ -537,6 +569,7 @@ def main() -> None:
     partB = json.loads((CACHE_DIR / "step1_partB_audit.json").read_text(encoding="utf-8"))
     partC = json.loads((CACHE_DIR / "step1_partC_audit.json").read_text(encoding="utf-8"))
     partD = json.loads((CACHE_DIR / "step1_partD_audit.json").read_text(encoding="utf-8"))
+    comp = json.loads((CACHE_DIR / "step1_complement_audit.json").read_text(encoding="utf-8"))
 
     df_t34 = build_tables_3_4_verification(partA, partB, partC, partD)
     out_t34 = STEP1_DATA / "tables_3_4_verification.csv"
@@ -552,7 +585,7 @@ def main() -> None:
     make_fig02_state_mechanisms(partD)
     print("[OK] Wrote fig02_state_perturbation_mechanisms_march2018.{png,pdf}")
 
-    make_fig03_offline_replay_k1_bug(partD)
+    make_fig03_offline_replay_k1_bug(partD, comp)
     print("[OK] Wrote fig03_offline_gmao_forcing_chain_and_k1_bug.{png,pdf}")
 
 
